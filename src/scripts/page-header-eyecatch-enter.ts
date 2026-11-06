@@ -22,32 +22,45 @@ function splitEyecatchChars(eyecatch: HTMLElement): HTMLParagraphElement | null 
     return p;
   }
 
-  const segments: { char: string; hira: boolean }[] = [];
+  const segments: ({ char: string; hira: boolean; em: boolean } | { br: true })[] = [];
 
   p.childNodes.forEach((node) => {
     if (node.nodeType === Node.TEXT_NODE) {
       for (const char of segmentGraphemes(node.textContent ?? '')) {
-        segments.push({ char, hira: false });
+        segments.push({ char, hira: false, em: false });
       }
+      return;
+    }
+    if (node instanceof HTMLBRElement) {
+      segments.push({ br: true });
       return;
     }
     if (node instanceof HTMLElement) {
       const hira = node.classList.contains('page-header__eyecatch-hira');
+      const em = node.classList.contains('page-header__eyecatch-em');
       for (const char of segmentGraphemes(node.textContent ?? '')) {
-        segments.push({ char, hira });
+        segments.push({ char, hira, em });
       }
     }
   });
 
-  const label = segments.map((s) => s.char).join('');
+  const label = segments
+    .map((s) => ('br' in s ? '' : s.char))
+    .join('');
   p.setAttribute('aria-label', label);
 
+  let charIndex = 0;
   p.replaceChildren(
-    ...segments.map((segment, index) => {
+    ...segments.map((segment) => {
+      if ('br' in segment) {
+        return document.createElement('br');
+      }
       const span = document.createElement('span');
       span.className = 'page-header__eyecatch-char';
       if (segment.hira) span.classList.add('page-header__eyecatch-hira');
-      span.style.setProperty('--eyecatch-i', String(index));
+      if (segment.em) span.classList.add('page-header__eyecatch-em');
+      span.style.setProperty('--eyecatch-i', String(charIndex));
+      charIndex += 1;
       span.textContent = segment.char;
       span.setAttribute('aria-hidden', 'true');
       return span;

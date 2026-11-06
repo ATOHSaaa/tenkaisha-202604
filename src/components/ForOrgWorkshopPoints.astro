@@ -1,0 +1,25 @@
+---
+import { forOrganizationsWorkshopPoints } from '../data/for-organizations-page';
+---
+
+<div class="for-org__highlights" aria-labelledby="for-org-highlights-heading">
+  <h2 id="for-org-highlights-heading" class="for-org__highlights-heading">
+    3つのポイント
+  </h2>
+  <div class="for-org__points-panel">
+    {
+      forOrganizationsWorkshopPoints.map((point, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        return (
+          <article class="for-org__point">
+            <p class="for-org__point-num" aria-hidden="true">
+              {num}
+            </p>
+            <h3 class="for-org__point-title">{point.title}</h3>
+            <p class="for-org__point-body">{point.body}</p>
+          </article>
+        );
+      })
+    }
+  </div>
+</div>

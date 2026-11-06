@@ -17,6 +17,7 @@ const hasMarquee = marqueeItems.length > 0;
 
 const srcPrimary = withBase('/images/home-hero.jpg');
 const srcAlt = withBase('/images/home-hero-alt.jpg');
+const srcThird = withBase('/images/home-hero-3.jpg');
 ---
 
 <div class="home-hero">
@@ -36,6 +37,15 @@ const srcAlt = withBase('/images/home-hero-alt.jpg');
         <img
           class="home-hero__img home-hero__img--alt"
           src={srcAlt}
+          alt=""
+          width={1024}
+          height={682}
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="home-hero__img home-hero__img--third"
+          src={srcThird}
           alt=""
           width={1024}
           height={682}

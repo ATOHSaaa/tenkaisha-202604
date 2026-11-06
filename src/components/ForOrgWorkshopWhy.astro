@@ -1,0 +1,20 @@
+---
+import { forOrganizationsWorkshopWhy } from '../data/for-organizations-page';
+---
+
+<div class="for-org__why" aria-labelledby="for-org-why-heading">
+  <h2 id="for-org-why-heading" class="for-org__why-heading">
+    なぜ演劇ワークショップか？
+  </h2>
+  <div class="for-org__why-body prose">
+    {
+      forOrganizationsWorkshopWhy.paragraphs.map((paragraph) => (
+        <p>
+          {paragraph.map((segment) =>
+            segment.highlight ? <strong>{segment.text}</strong> : segment.text,
+          )}
+        </p>
+      ))
+    }
+  </div>
+</div>

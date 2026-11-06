@@ -2,6 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PageContactCta from '../../components/PageContactCta.astro';
+import ForOrgWorkshopPoints from '../../components/ForOrgWorkshopPoints.astro';
+import ForOrgWorkshopExamples from '../../components/ForOrgWorkshopExamples.astro';
+import ForOrgWorkshopWhy from '../../components/ForOrgWorkshopWhy.astro';
 import { getMemberProfile } from '../../data/member-profiles';
 import {
   getMemberBySlug,
@@ -26,11 +29,6 @@ const leads = team.map(({ slug, roleLabel }) => {
   };
 });
 
-const offerPoints = [
-  '公演・イベントの企画・制作（オリジナルミュージカル、学校公演など）',
-  '企業研修・チームビルディング・地域活性化向けの演劇ワークショップ',
-  '講師・ファシリテーターの派遣（1時間の体験から継続プログラムまで）',
-];
 ---
 
 <Base
@@ -41,19 +39,19 @@ const offerPoints = [
 
   <section class="section for-org">
     <div class="container">
-      <h2 class="for-org__page-title">「企業向け演劇ワークショップ」のご案内</h2>
-
-      <div class="prose for-org__intro">
-        <p>
-          転回社は、熊本を拠点に舞台制作と演劇教育を行う一般社団法人です。企業・自治体・学校・福祉施設など、法人・団体向けに公演、演劇ワークショップ、講師派遣をご用意しています。目的・対象・時間に合わせて内容を設計しますので、まずはお気軽にご相談ください。
-        </p>
-        <h2>ご提供できること</h2>
-        <ul>
-          {offerPoints.map((point) => (
-            <li>{point}</li>
-          ))}
-        </ul>
+      <div class="page-header__intro-panel for-org__intro-panel">
+        <div class="page-header__eyecatch">
+          <p>
+            「企業向け演劇ワークショップ」<br /><span class="page-header__eyecatch-hira">の</span><br /><span class="page-header__eyecatch-em">ご案内</span>
+          </p>
+        </div>
       </div>
+
+      <ForOrgWorkshopWhy />
+
+      <ForOrgWorkshopExamples />
+
+      <ForOrgWorkshopPoints />
 
       <div class="for-org__team">
         <h2 class="for-org__team-heading heading-section">担当</h2>
@@ -97,11 +95,6 @@ const offerPoints = [
                     <p>{paragraph}</p>
                   ))}
                 </div>
-                <p class="for-org-lead__more">
-                  <a class="for-org-lead__more-link" href={memberHref(member.slug)}>
-                    プロフィールを見る →
-                  </a>
-                </p>
               </article>
             ))
           }

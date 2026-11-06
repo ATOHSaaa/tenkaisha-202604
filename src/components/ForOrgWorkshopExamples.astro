@@ -1,0 +1,23 @@
+---
+import { forOrganizationsWorkshopExamples } from '../data/for-organizations-page';
+---
+
+<div class="for-org__examples" aria-labelledby="for-org-examples-heading">
+  <h2 id="for-org-examples-heading" class="for-org__examples-heading">
+    こんなことができます
+  </h2>
+  <ul class="for-org-examples">
+    {
+      forOrganizationsWorkshopExamples.map(({ titleLines, body }) => (
+        <li class="for-org-examples__item">
+          <h3 class="for-org-examples__title">
+            {titleLines[0]}
+            <br />
+            {titleLines[1]}
+          </h3>
+          <p class="for-org-examples__body">{body}</p>
+        </li>
+      ))
+    }
+  </ul>
+</div>

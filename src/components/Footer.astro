@@ -2,12 +2,10 @@
 import FooterBrandCube from './FooterBrandCube.astro';
 import { withBase } from '../utils/path';
 
-// フッター。SNSリンク先はダミー。後ほど URL 差し替えてください。
+// フッター。SNSリンク先は site.ts の social と揃える。
 const social: { label: string; url: string }[] = [
-  { label: 'X', url: 'https://x.com/' },
-  { label: 'Instagram', url: 'https://www.instagram.com/' },
-  { label: 'YouTube', url: 'https://www.youtube.com/' },
-  { label: 'Facebook', url: 'https://www.facebook.com/' },
+  { label: 'X', url: 'https://x.com/studioink_info' },
+  { label: 'Instagram', url: 'https://www.instagram.com/tenkaisha/' },
 ];
 
 const nav: { heading: string; items: { label: string; href: string }[] }[] = [
@@ -84,7 +82,7 @@ const nav: { heading: string; items: { label: string; href: string }[] }[] = [
         }
       </ul>
       <p class="site-footer__credit">
-        制作：<a href="https://production.tadeku.net/" target="_blank" rel="noopener noreferrer">蓼食う本の虫制作室</a>
+        Website Developmented by <a href="https://production.tadeku.net/" target="_blank" rel="noopener noreferrer">蓼食う本の虫制作室</a>
       </p>
     </div>
   </div>

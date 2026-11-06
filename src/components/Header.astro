@@ -156,6 +156,11 @@ const currentPath = stripBasePath(Astro.url.pathname);
   import { stripBasePath } from '../utils/path';
   import { initScrollMotionToggle } from '../scripts/scroll-motion';
 
+  /** global.css の --site-header-inline-nav-min と揃える */
+  const SITE_HEADER_INLINE_NAV_MIN_PX = 901;
+  const siteHeaderInlineNavMq = `(min-width: ${SITE_HEADER_INLINE_NAV_MIN_PX}px)`;
+  const siteHeaderDrawerMq = `(max-width: ${SITE_HEADER_INLINE_NAV_MIN_PX - 1}px)`;
+
   const HOVER_HOLD_CLASS = 'site-header__link--hover-hold';
   /** ポインタが乗っているメニュー（遷移で :hover が外れても見た目を維持する） */
   let heldNavHref: string | null = null;
@@ -172,7 +177,7 @@ const currentPath = stripBasePath(Astro.url.pathname);
   function isSiteHeaderInlineNav(): boolean {
     const root = siteHeaderRoot();
     return (
-      window.matchMedia('(min-width: 901px)').matches &&
+      window.matchMedia(siteHeaderInlineNavMq).matches &&
       !(root?.classList.contains('is-nav-compact') ?? false)
     );
   }
@@ -194,7 +199,7 @@ const currentPath = stripBasePath(Astro.url.pathname);
     const hadCompact = root.classList.contains('is-nav-compact');
     if (hadCompact) root.classList.remove('is-nav-compact');
 
-    let compact = window.matchMedia('(max-width: 900px)').matches;
+    let compact = window.matchMedia(siteHeaderDrawerMq).matches;
     if (!compact) {
       const startRect = start.getBoundingClientRect();
       const navRect = nav.getBoundingClientRect();
@@ -245,7 +250,7 @@ const currentPath = stripBasePath(Astro.url.pathname);
     if (!headerCompactResizeBound) {
       headerCompactResizeBound = true;
       window.addEventListener('resize', measureSiteHeaderNavCompact, { passive: true });
-      window.matchMedia('(max-width: 900px)').addEventListener('change', measureSiteHeaderNavCompact);
+      window.matchMedia(siteHeaderDrawerMq).addEventListener('change', measureSiteHeaderNavCompact);
     }
 
     measureSiteHeaderNavCompact();
@@ -346,7 +351,7 @@ const currentPath = stripBasePath(Astro.url.pathname);
     const isMobileNav = () => {
       const root = siteHeaderRoot();
       return (
-        window.matchMedia('(max-width: 900px)').matches ||
+        window.matchMedia(siteHeaderDrawerMq).matches ||
         (root?.classList.contains('is-nav-compact') ?? false)
       );
     };
@@ -421,7 +426,7 @@ const currentPath = stripBasePath(Astro.url.pathname);
       if (event.key === 'Escape' && root.classList.contains('is-nav-open')) setOpen(false);
     });
 
-    window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
+    window.matchMedia(siteHeaderInlineNavMq).addEventListener('change', (event) => {
       measureSiteHeaderNavCompact();
       if (event.matches && !siteHeaderRoot()?.classList.contains('is-nav-compact')) setOpen(false);
     });
@@ -439,7 +444,7 @@ const currentPath = stripBasePath(Astro.url.pathname);
     }
     nav.setAttribute('data-indicator-bound', '');
 
-    const desktopMq = window.matchMedia('(min-width: 901px)');
+    const desktopMq = window.matchMedia(siteHeaderInlineNavMq);
     const isDesktopNavLayout = (): boolean =>
       desktopMq.matches && !(nav.closest('.site-header-root')?.classList.contains('is-nav-compact') ?? false);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -301,8 +301,6 @@ import { getDefaultContactFormUrl } from './page-contact-cta';
 export const contactFormUrl = getDefaultContactFormUrl();
 
 export const social = [
-  { label: 'X', url: 'https://x.com/' },
-  { label: 'Instagram', url: 'https://www.instagram.com/' },
-  { label: 'YouTube', url: 'https://www.youtube.com/' },
-  { label: 'Facebook', url: 'https://www.facebook.com/' },
+  { label: 'X', url: 'https://x.com/studioink_info' },
+  { label: 'Instagram', url: 'https://www.instagram.com/tenkaisha/' },
 ];
