@@ -5,7 +5,7 @@ author: "itoayumu"
 tags:
   - "英語クラス"
 excerpt: "英語クラスのオンライン稽古も、今回で3回目となりました。 前半戦では新しく、「は …"
-cover: "/images/blog/wp-1737-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/04/3fd9abb5c7066a2d78f3cfb1156853b7.jpg"
 ---
 
 英語クラスのオンライン稽古も、今回で3回目となりました。
@@ -20,11 +20,11 @@ cover: "/images/blog/wp-1737-cover.jpg"
 
 「チョコレートケーキ」と「カップケーキ」は違いを表すのが難しく、これまた頭を悩ませるものでしたが、なんとかアイディアを出して、違いを表現してみました。２つの違いに関しては写真をぜひご覧ください。
 
-![](/images/blog/wp-1737-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/04/3fd9abb5c7066a2d78f3cfb1156853b7.jpg)
 
 ▲チョコレートケーキ
 
-![](/images/blog/wp-1737-2.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/04/3fe39509d72d665074c8b9196df328fc.jpg)
 
 ▲カップケーキ
 

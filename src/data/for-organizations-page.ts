@@ -1,3 +1,6 @@
+/** /for-organizations/ 「担当」セクション（メンバー紹介）を表示するか */
+export const forOrganizationsTeamSectionPublished = false;
+
 /** /for-organizations/ 「企業向け演劇ワークショップ」訴求ポイント */
 
 export type ForOrgWorkshopPoint = {

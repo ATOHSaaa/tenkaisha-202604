@@ -1,10 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import {
-  schoolPerformanceSummary,
-  schoolPerformanceYearStats,
-} from '../data/school-performance-stats';
-import {
   schoolWorkshopSummary,
   schoolWorkshopYearStats,
 } from '../data/school-workshop-stats';
@@ -20,12 +16,6 @@ const archiveYears = groupArchiveEntriesByYear(stages).toSorted((a, b) =>
 const archiveSummary = summarizeArchiveYearGroups(archiveYears);
 
 type BarPoint = { label: string; value: number; planned?: boolean };
-
-const schoolPerformanceAnnual: BarPoint[] = schoolPerformanceYearStats.map((row) => ({
-  label: String(row.year).slice(2),
-  value: row.performances,
-  planned: row.planned,
-}));
 
 const workshopAnnual: BarPoint[] = schoolWorkshopYearStats.map((row) => ({
   label: String(row.year).slice(2),
@@ -234,7 +224,6 @@ function buildChart(points: BarPoint[], width = 560, height = 250): Chart {
   return { width, height, pad, plotH, bars, grid, yMax };
 }
 
-const schoolPerformanceChart = buildChart(schoolPerformanceAnnual);
 const workshopAnnualChart = buildChart(workshopAnnual);
 
 function annualChartLabels(chart: Chart) {
@@ -244,7 +233,6 @@ function annualChartLabels(chart: Chart) {
   };
 }
 
-const schoolBarLabels = annualChartLabels(schoolPerformanceChart);
 const workshopBarLabels = annualChartLabels(workshopAnnualChart);
 const stageCounts = archiveYears.map((row) => row.stagesCount);
 const workCounts = newUniqueWorksPerYear(archiveYears);
@@ -275,92 +263,7 @@ function calloutStartForLabel(label: string) {
   <h2 id="about-figures-title" class="about-figures__title">数字で見る転回社</h2>
 
   <div class="about-figures__grid">
-    <article class="about-figures__card">
-      <h3 class="about-figures__card-title">学校公演</h3>
-      <dl class="about-figures__highlights">
-        <div>
-          <dt>累計上演</dt>
-          <dd class="about-figures__highlights-value">
-            <span class="about-figures__highlights-num">{schoolPerformanceSummary.totalPerformances}</span>
-            <span class="about-figures__highlights-unit">回</span>
-          </dd>
-        </div>
-      </dl>
-      <svg
-        class="about-figures__svg"
-        viewBox={`0 0 ${schoolPerformanceChart.width} ${schoolPerformanceChart.height}`}
-        role="img"
-        aria-label={`学校公演の年度別上演回数。累計${schoolPerformanceSummary.totalPerformances}回。`}
-      >
-        {
-          schoolPerformanceChart.grid.map((tick) => (
-            <g>
-              <line
-                x1={schoolPerformanceChart.pad.l}
-                x2={schoolPerformanceChart.width - schoolPerformanceChart.pad.r}
-                y1={tick.y}
-                y2={tick.y}
-                class="about-figures__grid-line"
-              />
-              <text
-                x={schoolPerformanceChart.pad.l - 8}
-                y={tick.y + 4}
-                class="about-figures__tick"
-                text-anchor="end"
-              >
-                {tick.label}
-              </text>
-            </g>
-          ))
-        }
-        {
-          schoolPerformanceChart.bars.map((bar) => (
-            <g>
-              <rect
-                x={bar.x}
-                y={bar.y}
-                width={bar.w}
-                height={Math.max(bar.h, 0)}
-                rx="3"
-                class:list={['about-figures__bar', 'about-figures__bar--green']}
-              >
-                <title>{`20${bar.label}年度 ${bar.value}回${bar.planned ? '（予定含む）' : ''}`}</title>
-              </rect>
-              {bar.value > 0 ? (
-                <text
-                  x={bar.x + bar.w / 2}
-                  y={bar.y - 4}
-                  class="about-figures__bar-value"
-                  text-anchor="middle"
-                >
-                  {bar.value}
-                </text>
-              ) : null}
-              <text
-                x={bar.x + bar.w / 2}
-                y={schoolBarLabels.yearY}
-                class="about-figures__xlabel"
-                text-anchor="middle"
-              >
-                {bar.label}
-              </text>
-              {bar.planned ? (
-                <text
-                  x={bar.x + bar.w / 2}
-                  y={schoolBarLabels.plannedY}
-                  class="about-figures__xlabel about-figures__xlabel--planned"
-                  text-anchor="middle"
-                >
-                  予定含む
-                </text>
-              ) : null}
-            </g>
-          ))
-        }
-      </svg>
-    </article>
-
-    <article class="about-figures__card">
+    <article class="about-figures__card about-figures__card--solo">
       <h3 class="about-figures__card-title">学校ワークショップ</h3>
       <dl class="about-figures__highlights">
         <div>
@@ -597,5 +500,4 @@ function calloutStartForLabel(label: string) {
   import { initAboutFigureCallouts } from '../scripts/about-figures-callouts';
 
   initAboutFigureCallouts();
-  document.addEventListener('astro:page-load', initAboutFigureCallouts);
 </script>

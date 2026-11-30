@@ -31,11 +31,6 @@ const { pamphlet, targets } = Astro.props;
       </section>
 
       <section class="school-piece-sheet__block">
-        <h2 class="school-piece-sheet__label">演奏</h2>
-        <SchoolPieceCreditList items={pamphlet.music} />
-      </section>
-
-      <section class="school-piece-sheet__block">
         <h2 class="school-piece-sheet__label">キャスト・スタッフ総人数</h2>
         <p class="school-piece-sheet__plain">{pamphlet.headcount}</p>
       </section>
@@ -64,15 +59,19 @@ const { pamphlet, targets } = Astro.props;
       </section>
 
       {
-        pamphlet.recordIntro && pamphlet.recordItems?.length ? (
+        pamphlet.recordIntro ? (
           <section class="school-piece-sheet__block">
             <h2 class="school-piece-sheet__label">公演実績</h2>
             <p class="school-piece-sheet__lead">{pamphlet.recordIntro}</p>
-            <ul class="school-piece-sheet__record">
-              {pamphlet.recordItems.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            {
+              pamphlet.recordItems?.length ? (
+                <ul class="school-piece-sheet__record">
+                  {pamphlet.recordItems.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ) : null
+            }
           </section>
         ) : null
       }
@@ -83,6 +82,7 @@ const { pamphlet, targets } = Astro.props;
           {pamphlet.appreciationParagraphs.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </aside>
+      <p class="school-piece-sheet__music"><span>全曲オリジナル・生演奏！</span></p>
     </div>
   </div>
 </section>

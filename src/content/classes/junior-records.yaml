@@ -7,6 +7,15 @@ showInClassList: false
 showOnHome: false
 order: 1
 activityRecords:
+  - sortKey: 2026-10
+    event: けんぶん文化祭「思い出の街、みんなの街～僕らの健軍物語～」出演
+    venue: 熊本市健軍文化ホール
+  - sortKey: 2026-10
+    event: けんぶん文化祭前夜祭「あたりまえミュージカル」
+    venue: 熊本市健軍文化ホール
+  - sortKey: 2026-07
+    event: 「どんぐりと山猫」
+    venue: 熊本市こども文化会館
   - sortKey: 2026-03
     event: こどぶん誕生祭「さるかに合戦」
     venue: 熊本市こども文化会館
@@ -90,9 +99,11 @@ mediaAppearances:
   - period: "—"
     program: 宇城市「"三角西港"でくまもんとかくれんぼ」出演
     outlet: YouTubeで見る
+    outletHref: https://youtu.be/zUqg6Sc2tYs
   - period: "—"
     program: KKT開局40周年特別番組「いつまでも、野球少年」～熊本が生んだ三冠王・村上宗隆～（小学生時代の村上選手役）
     outlet: KKT熊本県民テレビ
   - period: "—"
     program: 熊本県「おやこでまなぶ・みんなで学ぼう認知症」動画で学ぼう認知症 出演
     outlet: 熊本県公式動画
+    outletHref: https://www.pref.kumamoto.jp/soshiki/33/131741.html

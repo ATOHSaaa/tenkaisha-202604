@@ -9,8 +9,11 @@ import {
   applyScrollMotion,
   getStoredScrollMotion,
   initScrollMotionFromStorage,
+  isScrollMotionEnabled,
   isUserScrollMotionOn,
+  prefersReducedMotion,
   setStoredScrollMotion,
+  watchPrefersReducedMotion,
 } from './scroll-motion-prefs';
 
 export {
@@ -20,12 +23,14 @@ export {
   initScrollMotionFromStorage,
   isScrollMotionEnabled,
   isUserScrollMotionOn,
+  prefersReducedMotion,
   setStoredScrollMotion,
+  watchPrefersReducedMotion,
 } from './scroll-motion-prefs';
 
 function syncScrollMotionToggleButton(button: HTMLButtonElement): void {
-  const on = getStoredScrollMotion() !== 'off';
-  applyScrollMotion(on);
+  initScrollMotionFromStorage();
+  const on = isScrollMotionEnabled();
   button.setAttribute('aria-checked', String(on));
   button.setAttribute(
     'aria-label',
@@ -53,6 +58,7 @@ export function refreshScrollMotionDependents(wasOff: boolean): void {
 }
 
 let storageListenerBound = false;
+let reducedMotionListenerBound = false;
 
 function bindScrollMotionToggle(button: HTMLButtonElement): void {
   button.addEventListener('click', () => {
@@ -78,6 +84,15 @@ export function initScrollMotionToggle(): void {
       if (event.key !== null && event.key !== SCROLL_MOTION_STORAGE_KEY) return;
       syncScrollMotionToggleUI();
       refreshScrollMotionDependents(false);
+    });
+  }
+
+  if (!reducedMotionListenerBound) {
+    reducedMotionListenerBound = true;
+    watchPrefersReducedMotion(() => {
+      const wasOff = !isUserScrollMotionOn();
+      syncScrollMotionToggleUI();
+      refreshScrollMotionDependents(wasOff);
     });
   }
 

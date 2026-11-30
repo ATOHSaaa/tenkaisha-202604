@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import NewsList from './NewsList.astro';
+import NewsWithSidebar from './NewsWithSidebar.astro';
+import BlogPagination from './BlogPagination.astro';
+import {
+  blogEntryHref,
+  blogEntryTags,
+  getJuniorClassDiaryEntries,
+  juniorClassDiaryArchiveHref,
+  paginateBlogEntries,
+} from '../utils/blog-archive';
+
+interface Props {
+  page: number;
+}
+
+const { page } = Astro.props;
+const all = await getJuniorClassDiaryEntries();
+const { items, currentPage, totalPages } = paginateBlogEntries(all, page);
+
+const metaTitle =
+  currentPage > 1
+    ? `ジュニアクラス稽古日誌（${currentPage}ページ目）`
+    : 'ジュニアクラス稽古日誌';
+---
+
+<Base
+  title={metaTitle}
+  description="転回社ジュニアクラスの稽古の様子を綴った日誌一覧です。"
+>
+  <div class="news-page blog-page">
+    <PageHeader jp="ジュニアクラス稽古日誌" />
+
+    <section class="news">
+      <div class="container">
+        <NewsWithSidebar>
+          <NewsList
+            items={items.map((b) => ({
+              date: b.data.date,
+              title: b.data.title,
+              href: blogEntryHref(b.id),
+              image: b.data.cover,
+              tags: blogEntryTags(b.data),
+            }))}
+          />
+          <BlogPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            hrefForPage={juniorClassDiaryArchiveHref}
+          />
+        </NewsWithSidebar>
+      </div>
+    </section>
+  </div>
+</Base>

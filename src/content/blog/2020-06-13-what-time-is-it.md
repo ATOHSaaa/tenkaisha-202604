@@ -5,10 +5,10 @@ author: "itoayumu"
 tags:
   - "英語クラス"
 excerpt: "今日はこれまでお勉強してきた数字を使って、時間の表し方を勉強しました。 キャロラ …"
-cover: "/images/blog/wp-1769-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/0cd864550951e7111ba9ae1c4ab7c82a-1.jpg"
 ---
 
-![](/images/blog/wp-1769-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/0cd864550951e7111ba9ae1c4ab7c82a-1.jpg)
 
 今日はこれまでお勉強してきた数字を使って、時間の表し方を勉強しました。
 
@@ -22,4 +22,4 @@ cover: "/images/blog/wp-1769-cover.jpg"
 
 前半はリズムに乗せてセリフが言えるように来週からも頑張っていきたいです。
 
-![](/images/blog/wp-1769-2.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/8573e8996cd2d1d57663c8b10ed9a8a2.jpg)

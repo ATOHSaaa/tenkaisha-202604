@@ -5,6 +5,7 @@ import { render } from 'astro:content';
 import ClassInstructors from './ClassInstructors.astro';
 import ClassAppendRecords from './ClassAppendRecords.astro';
 import PageHeader from './PageHeader.astro';
+import { contactFormUrl } from '../data/site';
 import { withBase } from '../utils/path';
 
 function appendUsesRecordTables(entry: ClassEntry) {
@@ -58,7 +59,7 @@ const coverSrc = c.image ? withBase(c.image) : undefined;
         {c.target && <div><dt>対象</dt><dd>{c.target}</dd></div>}
         {c.fee && <div><dt>月謝</dt><dd>{c.fee}</dd></div>}
       </dl>
-      <a class="btn btn--pill" href={withBase('/contact/')}>体験参加を申し込む <span class="btn__arrow">→</span></a>
+      <a class="btn btn--pill" href={contactFormUrl} target="_blank" rel="noopener noreferrer">体験参加を申し込む <span class="btn__arrow">→</span></a>
     </aside>
   </div>
 

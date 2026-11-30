@@ -125,7 +125,7 @@ function shouldSkipScrollRevealObserve(el: Element): boolean {
   );
 }
 
-/** main 内の見出し・カード等にスクロール表示（astro:page-load でも再実行） */
+/** main 内の見出し・カード等にスクロール表示 */
 export function initScrollReveal(): void {
   const main = document.getElementById('main');
   if (!main) return;

@@ -5,7 +5,9 @@ import {
   pastPerformanceHistoryItems,
   performanceHistoryDayKey,
   performanceHistoryDayKeyFromDate,
-  resolveNextPerformanceHistoryItem,
+  upcomingPerformanceHistoryLabels,
+  normalizePerformanceHistoryEntry,
+  upcomingPerformanceHistoryItems,
 } from './performance-history';
 import {
   calendarDayKeyInJST,
@@ -163,11 +165,27 @@ export function eventEntryCardProps(data: EventData) {
   const typeBadge = BADGE_BY_TYPE[data.type];
   const badges = withClassBadges(data, typeBadge);
   const schedule = scheduleFromData(data);
-  const nextItem = resolveNextPerformanceHistoryItem(data.performanceHistory);
-  const nextPerformanceDate = resolveNextPerformanceDate(schedule);
-  const nextPerformanceDateText = nextItem
-    ? formatPerformanceHistoryDateLabel(nextItem, { includeTime: true })
-    : undefined;
+  const upcomingItems = upcomingPerformanceHistoryItems(data.performanceHistory);
+  const nextPerformanceScheduleDays = upcomingItems
+    .map((item) => {
+      const dayKey = performanceHistoryDayKey(item);
+      if (!dayKey) return null;
+      return {
+        dayKey,
+        label: formatPerformanceHistoryDateLabel(item, { includeTime: true }),
+      };
+    })
+    .filter((item): item is { dayKey: string; label: string } => item !== null);
+  const nextPerformanceDateLines = upcomingPerformanceHistoryLabels(
+    data.performanceHistory,
+    { includeTime: true },
+  );
+  const nextPerformanceDateText =
+    nextPerformanceDateLines.length > 0 ? nextPerformanceDateLines.join('\n') : '';
+  const firstUpcoming = upcomingItems[0];
+  const nextPerformanceDate =
+    (firstUpcoming && normalizePerformanceHistoryEntry(firstUpcoming)?.date) ||
+    resolveNextPerformanceDate(schedule);
   const nextPerformanceDateTime = nextPerformanceDate
     ? performanceHistoryDayKeyFromDate(nextPerformanceDate)
     : undefined;
@@ -177,7 +195,11 @@ export function eventEntryCardProps(data: EventData) {
     return {
       badges,
       nextPerformanceDate,
-      nextPerformanceDateText,
+      nextPerformanceDateText: nextPerformanceDateText || undefined,
+      nextPerformanceDateLines:
+        nextPerformanceDateLines.length > 0 ? nextPerformanceDateLines : undefined,
+      nextPerformanceScheduleDays:
+        nextPerformanceScheduleDays.length > 0 ? nextPerformanceScheduleDays : undefined,
       nextPerformanceDateTime,
       nextDateLabel: '上演日',
     };
@@ -187,8 +209,13 @@ export function eventEntryCardProps(data: EventData) {
     badges,
     label: hasNextBlock ? undefined : performanceDateLabel(schedule),
     nextPerformanceDate,
-    nextPerformanceDateText,
+    nextPerformanceDateText: nextPerformanceDateText || undefined,
+    nextPerformanceDateLines:
+      nextPerformanceDateLines.length > 0 ? nextPerformanceDateLines : undefined,
+    nextPerformanceScheduleDays:
+      nextPerformanceScheduleDays.length > 0 ? nextPerformanceScheduleDays : undefined,
     nextPerformanceDateTime,
+    nextDateLabel: '',
   };
 }
 

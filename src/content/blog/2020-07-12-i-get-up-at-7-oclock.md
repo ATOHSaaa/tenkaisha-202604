@@ -5,10 +5,10 @@ author: "itoayumu"
 tags:
   - "英語クラス"
 excerpt: "今日は先週覚えた色の単語の確認をしたあと、時間を使った劇を行なってみました。 D …"
-cover: "/images/blog/wp-1797-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/07/8573e8996cd2d1d57663c8b10ed9a8a2-scaled.jpg"
 ---
 
-![](/images/blog/wp-1797-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/07/8573e8996cd2d1d57663c8b10ed9a8a2-scaled.jpg)
 
 今日は先週覚えた色の単語の確認をしたあと、時間を使った劇を行なってみました。
 

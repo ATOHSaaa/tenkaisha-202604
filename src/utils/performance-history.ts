@@ -225,6 +225,67 @@ export function resolveNextPerformanceHistoryItem(
   return undefined;
 }
 
+/** 今日以降の公演（昇順・各回を維持） */
+export function upcomingPerformanceHistoryItems(
+  items: PerformanceHistoryItem[] | undefined,
+  todayKey = calendarDayKeyInJST(),
+): PerformanceHistoryItem[] {
+  const upcoming: PerformanceHistoryItem[] = [];
+  for (const item of items ?? []) {
+    const key = performanceHistoryDayKey(item);
+    if (key !== null && key >= todayKey) upcoming.push(item);
+  }
+  return upcoming.sort((a, b) => {
+    const ka = performanceHistoryDayKey(a) ?? '';
+    const kb = performanceHistoryDayKey(b) ?? '';
+    return ka.localeCompare(kb);
+  });
+}
+
+export type PerformanceTicketLink = {
+  label: string;
+  url: string;
+  scheduleDayKey?: string;
+};
+
+/** 詳細ページのチケットボタン（これからの回・Peatix URL があるもの） */
+export function upcomingPerformanceTickets(
+  items: PerformanceHistoryItem[] | undefined,
+  todayKey = calendarDayKeyInJST(),
+): PerformanceTicketLink[] {
+  const tickets: PerformanceTicketLink[] = [];
+  for (const item of upcomingPerformanceHistoryItems(items, todayKey)) {
+    const href = performanceHistoryHref(item);
+    if (!href) continue;
+    const label = formatPerformanceHistoryDateLabel(item, { includeTime: true });
+    if (!label) continue;
+    const url = href.replace(/\/view\/?$/u, '');
+    const scheduleDayKey = performanceHistoryDayKey(item) ?? undefined;
+    tickets.push({ label, url, scheduleDayKey });
+  }
+  return tickets;
+}
+
+/** カード等：これからの公演日ラベル（1行1回） */
+export function upcomingPerformanceHistoryLabels(
+  items: PerformanceHistoryItem[] | undefined,
+  options?: { includeTime?: boolean },
+  todayKey = calendarDayKeyInJST(),
+): string[] {
+  return upcomingPerformanceHistoryItems(items, todayKey)
+    .map((item) => formatPerformanceHistoryDateLabel(item, options))
+    .filter(Boolean);
+}
+
+/** @deprecated upcomingPerformanceHistoryLabels を使用 */
+export function formatUpcomingPerformanceHistorySchedule(
+  items: PerformanceHistoryItem[] | undefined,
+  options?: { includeTime?: boolean },
+  todayKey = calendarDayKeyInJST(),
+): string {
+  return upcomingPerformanceHistoryLabels(items, options, todayKey).join('\n');
+}
+
 /** 履歴から次回公演日（並び順で最初の未来日） */
 export function resolveNextPerformanceDate(
   input: { performanceHistory?: PerformanceHistoryItem[] },

@@ -1,0 +1,27 @@
+work: "『三つの指環』"
+overview: みんなも演じるミュージカル
+sourceCredit:
+  name: 芥川龍之介
+synopsis: 人を疑ってばかりの王様には、友達が一人もいません。ある日、天使ジブリールからもらったふしぎな指環を使って、心から信じられる友達を探そうと街に出た王様。はたして王様の望みはかなうのでしょうか？
+targets:
+  - 小学生
+duration: 約60分
+order: 1
+page: true
+pamphlet:
+  script:
+    - oshiyama-shiho
+  direction:
+    - kamei-juntaro
+  cast:
+    - komatsuno-nozomi
+  castNote: ※ほか、転回社の俳優が出演します。
+  music:
+    - iwakiri-maiko
+  headcount: 約9名
+  spec: default
+  recordIntro: 2017年度から毎年10校程度の小・中学校・高等学校での芸術鑑賞事業の実施実績があります。
+  appreciationTitle: 鑑賞の手引き
+  appreciationParagraphs:
+    - 未完のままの芥川の児童文学「三つの指環」をもとにしたお話を、オリジナルの音楽にのせてお届けします。会場の児童にも参加していただく「みんなも演じる」構成です。
+    - 人を疑う王様が、心から信じられる友だちを求めて旅に出る物語です。信頼とは何かを、笑いと音楽のなかで味わえる作品です。

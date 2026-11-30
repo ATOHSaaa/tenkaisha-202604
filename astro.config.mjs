@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import {
   contentMarkdownReloadPlugin,
   trailingSlashDevRedirectPlugin,
@@ -15,6 +16,12 @@ export default defineConfig({
   base: githubPages ? '/tenkaisha-202604' : undefined,
   trailingSlash: 'always',
   output: 'static',
+  prefetch: {
+    defaultStrategy: 'hover',
+  },
+  experimental: {
+    incrementalBuild: true,
+  },
   build: {
     format: 'directory',
     assets: 'assets',
@@ -27,6 +34,11 @@ export default defineConfig({
   vite: {
     plugins: [trailingSlashDevRedirectPlugin(), contentMarkdownReloadPlugin()],
   },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.endsWith('/404/'),
+    }),
+  ],
   redirects: {
     '/events/': '/stages/',
     '/events': '/stages/',

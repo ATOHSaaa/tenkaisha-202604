@@ -5,10 +5,10 @@ author: "itoayumu"
 tags:
   - "英語クラス"
 excerpt: "今日は嬉しいことに新しくメンバーが1人増えました。ようこそ英語演劇クラスへ！ 今 …"
-cover: "/images/blog/wp-1779-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/0cd864550951e7111ba9ae1c4ab7c82a-3.jpg"
 ---
 
-![](/images/blog/wp-1779-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/0cd864550951e7111ba9ae1c4ab7c82a-3.jpg)
 
 今日は嬉しいことに新しくメンバーが1人増えました。ようこそ英語演劇クラスへ！
 
@@ -28,4 +28,4 @@ cover: "/images/blog/wp-1779-cover.jpg"
 
 今月はまだオンライン活動ですが、体験、入会いつでも可能ですので、ご興味あられる方はぜひご連絡くださいね！
 
-![](/images/blog/wp-1779-2.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/8573e8996cd2d1d57663c8b10ed9a8a2-2.jpg)

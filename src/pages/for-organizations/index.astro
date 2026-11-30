@@ -5,11 +5,15 @@ import PageContactCta from '../../components/PageContactCta.astro';
 import ForOrgWorkshopPoints from '../../components/ForOrgWorkshopPoints.astro';
 import ForOrgWorkshopExamples from '../../components/ForOrgWorkshopExamples.astro';
 import ForOrgWorkshopWhy from '../../components/ForOrgWorkshopWhy.astro';
+import {
+  forOrganizationsTeamSectionPublished,
+} from '../../data/for-organizations-page';
 import { getMemberProfile } from '../../data/member-profiles';
 import {
   getMemberBySlug,
   isMemberNameplate,
   memberHref,
+  membersDetailPublished,
 } from '../../utils/members-content';
 import { withBase } from '../../utils/path';
 
@@ -20,21 +24,23 @@ const team = [
   { slug: 'fujino-minami', roleLabel: '講師' },
 ] as const;
 
-const leads = team.map(({ slug, roleLabel }) => {
-  const member = getMemberBySlug(slug)!;
-  return {
-    member,
-    roleLabel,
-    bio: getMemberProfile(slug)?.bio ?? member.bio ?? '',
-  };
-});
+const leads = forOrganizationsTeamSectionPublished
+  ? team.map(({ slug, roleLabel }) => {
+      const member = getMemberBySlug(slug)!;
+      return {
+        member,
+        roleLabel,
+        bio: getMemberProfile(slug)?.bio ?? member.bio ?? '',
+      };
+    })
+  : [];
 
+const pageDescription = forOrganizationsTeamSectionPublished
+  ? '企業・自治体・学校向けの演劇プログラム。小松野希海、亀井純太郎、坂口佳乃子、藤野未波ほかがご提案・講師を担当します。'
+  : '企業・自治体・学校向けの演劇プログラム。演劇ワークショップの内容・事例をご案内します。';
 ---
 
-<Base
-  title="法人の方へ"
-  description="企業・自治体・学校向けの演劇プログラム。小松野希海、亀井純太郎、坂口佳乃子、藤野未波ほかがご提案・講師を担当します。"
->
+<Base title="法人の方へ" description={pageDescription}>
   <PageHeader jp="法人の方へ" />
 
   <section class="section for-org">
@@ -53,53 +59,99 @@ const leads = team.map(({ slug, roleLabel }) => {
 
       <ForOrgWorkshopPoints />
 
-      <div class="for-org__team">
-        <h2 class="for-org__team-heading heading-section">担当</h2>
-        <div class="for-org__leads">
-          {
-            leads.map(({ member, roleLabel, bio }) => (
-              <article class="for-org-lead">
-                <a class="for-org-lead__head" href={memberHref(member.slug)}>
-                  <div class="for-org-lead__photo-wrap">
-                    <div
-                      class:list={[
-                        'for-org-lead__photo-frame',
-                        isMemberNameplate(member) && 'for-org-lead__photo-frame--monogram',
-                      ]}
-                    >
-                      {member.photoMonogram ? (
-                        <div class="for-org-lead__photo for-org-lead__photo--monogram" aria-hidden="true">
-                          <span class="member__monogram-label">{member.photoMonogram}</span>
-                        </div>
+      {
+        forOrganizationsTeamSectionPublished ? (
+          <div class="for-org__team">
+            <h2 class="for-org__team-heading heading-section">担当</h2>
+            <div class="for-org__leads">
+              {
+                leads.map(({ member, roleLabel, bio }) => (
+                  <article class="for-org-lead">
+                    {
+                      membersDetailPublished ? (
+                        <a class="for-org-lead__head" href={memberHref(member.slug)}>
+                          <div class="for-org-lead__photo-wrap">
+                            <div
+                              class:list={[
+                                'for-org-lead__photo-frame',
+                                isMemberNameplate(member) && 'for-org-lead__photo-frame--monogram',
+                              ]}
+                            >
+                              {member.photoMonogram ? (
+                                <div
+                                  class="for-org-lead__photo for-org-lead__photo--monogram"
+                                  aria-hidden="true"
+                                >
+                                  <span class="member__monogram-label">{member.photoMonogram}</span>
+                                </div>
+                              ) : (
+                                <img
+                                  class:list={[
+                                    'for-org-lead__photo',
+                                    member.slug === 'komatsuno-nozomi' && 'member__photo--komatsuno',
+                                    member.slug === 'sakaguchi-kanoko' && 'member__photo--sakaguchi',
+                                  ]}
+                                  src={withBase(member.photo!)}
+                                  alt=""
+                                  loading="lazy"
+                                />
+                              )}
+                            </div>
+                          </div>
+                          <div class="for-org-lead__identity">
+                            <p class="for-org-lead__role">{roleLabel}</p>
+                            <h3 class="for-org-lead__name">{member.name}</h3>
+                          </div>
+                        </a>
                       ) : (
-                        <img
-                          class:list={[
-                            'for-org-lead__photo',
-                            member.slug === 'komatsuno-nozomi' && 'member__photo--komatsuno',
-                            member.slug === 'sakaguchi-kanoko' && 'member__photo--sakaguchi',
-                          ]}
-                          src={withBase(member.photo!)}
-                          alt=""
-                          loading="lazy"
-                        />
-                      )}
+                        <div class="for-org-lead__head">
+                          <div class="for-org-lead__photo-wrap">
+                            <div
+                              class:list={[
+                                'for-org-lead__photo-frame',
+                                isMemberNameplate(member) && 'for-org-lead__photo-frame--monogram',
+                              ]}
+                            >
+                              {member.photoMonogram ? (
+                                <div
+                                  class="for-org-lead__photo for-org-lead__photo--monogram"
+                                  aria-hidden="true"
+                                >
+                                  <span class="member__monogram-label">{member.photoMonogram}</span>
+                                </div>
+                              ) : (
+                                <img
+                                  class:list={[
+                                    'for-org-lead__photo',
+                                    member.slug === 'komatsuno-nozomi' && 'member__photo--komatsuno',
+                                    member.slug === 'sakaguchi-kanoko' && 'member__photo--sakaguchi',
+                                  ]}
+                                  src={withBase(member.photo!)}
+                                  alt=""
+                                  loading="lazy"
+                                />
+                              )}
+                            </div>
+                          </div>
+                          <div class="for-org-lead__identity">
+                            <p class="for-org-lead__role">{roleLabel}</p>
+                            <h3 class="for-org-lead__name">{member.name}</h3>
+                          </div>
+                        </div>
+                      )
+                    }
+                    <div class="for-org-lead__body prose">
+                      {bio.split('\n\n').filter(Boolean).map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))}
                     </div>
-                  </div>
-                  <div class="for-org-lead__identity">
-                    <p class="for-org-lead__role">{roleLabel}</p>
-                    <h3 class="for-org-lead__name">{member.name}</h3>
-                  </div>
-                </a>
-                <div class="for-org-lead__body prose">
-                  {bio.split('\n\n').filter(Boolean).map((paragraph) => (
-                    <p>{paragraph}</p>
-                  ))}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+        ) : null
+      }
 
       <PageContactCta placement="forOrganizations" />
     </div>

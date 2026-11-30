@@ -5,7 +5,7 @@ author: "yuiko"
 tags:
   - "熊本ミュージカルクラブ"
 excerpt: "🌟第2回クラブ日誌 こんにちは！最近朝寒すぎてなかなか布団から出られないために、 …"
-cover: "/images/blog/wp-2024-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/12/img_1933_original.jpg"
 ---
 
 🌟第2回クラブ日誌

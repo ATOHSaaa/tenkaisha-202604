@@ -2,6 +2,9 @@
 
 # build output
 dist/
+
+# ブログ画像は ink（wp-content/uploads）参照。取り込みローカル用の退避
+public/images/blog/
 .astro/
 
 # deps

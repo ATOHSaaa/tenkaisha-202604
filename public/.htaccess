@@ -1,13 +1,11 @@
 # ==========================================================================
-# 転回社 Web / Lolipop (Apache) .htaccess
+# 転回社 Web / Apache (Heteml) .htaccess
 # --------------------------------------------------------------------------
-# - 旧 ink.tenkai.org からのページを新サイト（tenkai.org）へリダイレクト
-# - 一般的な WordPress 由来のパーマリンクを新サイトの該当ページへ誘導
-# - 基本的に 301（恒久リダイレクト）
+# - 旧 ink.tenkai.org（WordPress）から tenkai.org（新静的サイト）へ 301
+# - 旧 tenkai.org 静的 HTML のパスを新 URL に寄せる
 # --------------------------------------------------------------------------
-# ※ tenkai.org（本サイト）配下に配置してください。
-# ※ ink.tenkai.org 側ドメインについては、DNS／ドメイン設定で
-#    tenkai.org にリダイレクト or エイリアスする運用を推奨します。
+# ink リダイレクトを効かせるには、ヘテムルで ink.tenkai.org を
+# tenkai.org と同じ公開フォルダ（本 .htaccess のあるディレクトリ）へ向ける。
 # ==========================================================================
 
 <IfModule mod_rewrite.c>
@@ -15,41 +13,71 @@
   RewriteBase /
 
   # ------------------------------------------------------------------
-  # 旧 ink.tenkai.org から来たアクセスを新サイトの対応ページへ誘導
-  # ※ ドメインが違う場合は、ドメイン側で A/CNAME を tenkai.org に
-  #    寄せつつ、ここで URL を新しい階層にマッピングします。
+  # 旧 ink.tenkai.org → https://tenkai.org/…
+  # HTTP_HOST が ink のときだけ。同一ドキュメントルートで両ドメインを受ける。
   # ------------------------------------------------------------------
-  RewriteCond %{HTTP_HOST} ^ink\.tenkai\.org$ [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
   RewriteRule ^stage-info/?$ https://tenkai.org/stages/ [L,R=301]
 
-  RewriteCond %{HTTP_HOST} ^ink\.tenkai\.org$ [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
+  RewriteRule ^stage-info/stage-?([0-9]{3})/?$ https://tenkai.org/stages/$1/ [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
+  RewriteRule ^stage/?$ https://tenkai.org/stages/ [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
+  RewriteRule ^stage/stage-?([0-9]{3})/?$ https://tenkai.org/stages/$1/ [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
   RewriteRule ^juniorclass/?$ https://tenkai.org/classes/junior/ [L,R=301]
 
-  RewriteCond %{HTTP_HOST} ^ink\.tenkai\.org$ [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
+  RewriteRule ^englis-drama-class/?$ https://tenkai.org/classes/ [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
+  RewriteRule ^contact/?$ https://tenkai.org/contact/ [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
   RewriteRule ^blog/?$ https://tenkai.org/blog/ [L,R=301]
 
-  RewriteCond %{HTTP_HOST} ^ink\.tenkai\.org$ [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
   RewriteRule ^category/(.*)$ https://tenkai.org/blog/ [L,R=301]
 
-  # WordPress の年月日系パーマリンクをブログ一覧に寄せる
-  RewriteCond %{HTTP_HOST} ^ink\.tenkai\.org$ [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
   RewriteRule ^[0-9]{4}/[0-9]{2}/(.*)$ https://tenkai.org/blog/ [L,R=301]
 
-  # ink.tenkai.org への任意のアクセスは、とりあえず新サイトのトップへ
-  RewriteCond %{HTTP_HOST} ^ink\.tenkai\.org$ [NC]
+  # WordPress メディア（tenkai.org 参照のブログ画像用）
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
+  RewriteRule ^wp-content/ - [L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
+  RewriteRule ^te8vr0p4u1uzhbq/uploads/ - [L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?ink\.tenkai\.org$ [NC]
   RewriteRule ^(.*)$ https://tenkai.org/$1 [L,R=301]
+
+  # ------------------------------------------------------------------
+  # ブログ記事: 旧 /blog/YYYY-MM-DD-スラッグ/ → /blog/スラッグ/
+  # ------------------------------------------------------------------
+  RewriteRule ^blog/[0-9]{4}-[0-9]{2}-[0-9]{2}-([^/]+)/?$ /blog/$1/ [L,R=301]
 
   # ------------------------------------------------------------------
   # 旧 tenkai.org 側の旧URL（静的HTML時代）を新しいパスに寄せる
   # ------------------------------------------------------------------
   RewriteRule ^about\.html$ /about/ [L,R=301]
+  RewriteRule ^works\.html$ / [L,R=301]
+  RewriteRule ^works/?$ / [L,R=301]
   RewriteRule ^school\.html$ /education/school/ [L,R=301]
+  RewriteRule ^school/?$ /education/school/ [L,R=301]
   RewriteRule ^member\.html$ /members/ [L,R=301]
+  RewriteRule ^member/?$ /members/ [L,R=301]
   RewriteRule ^recruit/?$ /members/ [L,R=301]
 
   RewriteRule ^requests/?$ /education/ [L,R=301]
   RewriteRule ^requests/school/?$ /education/school/ [L,R=301]
   RewriteRule ^education/school/ogawa-unmei/?$ /education/school/ogawa-mimei/ [L,R=301]
+  RewriteRule ^workshop\.html$ /education/workshop/ [L,R=301]
+  RewriteRule ^workshop/?$ /education/workshop/ [L,R=301]
   RewriteRule ^requests/workshop/?$ /for-organizations/ [L,R=301]
   RewriteRule ^requests/members/?$ /members/ [L,R=301]
 

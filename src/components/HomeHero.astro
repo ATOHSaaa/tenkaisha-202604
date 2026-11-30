@@ -5,6 +5,7 @@ export type HomeHeroMarqueeItem = {
   href: string;
   title: string;
   dateLabel: string;
+  slots: { dayKey: string; label: string }[];
 };
 
 interface Props {
@@ -88,7 +89,13 @@ const srcThird = withBase('/images/home-hero-3.jpg');
                   aria-hidden={copy === 1 ? true : undefined}
                 >
                   {marqueeItems.map((item) => (
-                    <a class="home-hero__marquee-link" href={withBase(item.href)}>
+                    <a
+                      class="home-hero__marquee-link"
+                      href={withBase(item.href)}
+                      data-schedule-marquee=""
+                      data-schedule-slots={JSON.stringify(item.slots)}
+                      data-schedule-day={item.slots[0]?.dayKey}
+                    >
                       {item.dateLabel ? (
                         <span class="home-hero__marquee-date">{item.dateLabel}</span>
                       ) : null}
@@ -109,5 +116,4 @@ const srcThird = withBase('/images/home-hero-3.jpg');
   import { initHomeHeroParallax } from '../scripts/home-hero-parallax';
 
   initHomeHeroParallax();
-  document.addEventListener('astro:page-load', initHomeHeroParallax);
 </script>

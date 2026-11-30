@@ -27,7 +27,10 @@ const hasCurrent = currentPerformances.length > 0 || currentEvents.length > 0;
     !hasCurrent ? (
       <p class="news-sidebar__empty">現在、公演・イベントの情報はありません。</p>
     ) : (
-      <div class="news-sidebar__cards">
+      <p class="news-sidebar__empty" hidden data-schedule-stages-empty>
+        現在、公演・イベントの情報はありません。
+      </p>
+      <div class="news-sidebar__cards" data-schedule-current-grid>
         {currentPerformances.map((p) => (
           <Card
             layout="sidebar"

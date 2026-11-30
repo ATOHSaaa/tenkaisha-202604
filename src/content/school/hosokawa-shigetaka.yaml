@@ -6,7 +6,7 @@ targets:
   - 中学生
   - 高校生
 duration: 約60分
-order: 3
+order: 4
 page: true
 pamphlet:
   script:
@@ -20,9 +20,7 @@ pamphlet:
     - iwakiri-maiko
   headcount: 約9名
   spec: default
-  recordIntro: 熊本県内の小・中学校、高等学校等で上演してきた実績の一部です。
-  recordItems:
-    - 2020年　熊本市立清和小学校
+  recordIntro: 2017年度から毎年10校程度の小・中学校・高等学校での芸術鑑賞事業の実施実績があります。
   appreciationTitle: 鑑賞の手引き
   appreciationParagraphs:
     - 紀州藩第九代藩主・徳川治貞と「紀州の麒麟、肥後の鳳凰」と並び称された名君・細川重賢は、身分に関係なく実力のある者を取り立てました。歴史の勉強を本格的に始めた中学生・高校生におすすめの作品です。

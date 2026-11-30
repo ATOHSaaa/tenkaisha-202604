@@ -46,7 +46,7 @@ function runEnter(heading: HTMLElement, targets: HTMLElement[], reduced: boolean
   });
 }
 
-/** 学校公演「演目一覧」見出し＋表 — スクロール／ClientRouter 遷移のどちらでも同じフェードイン */
+/** 学校公演「演目一覧」見出し＋表のスクロールフェードイン */
 export function initSchoolRepertoireEnter(): void {
   observer?.disconnect();
   observer = null;

@@ -5,7 +5,7 @@ author: "itoayumu"
 tags:
   - "お知らせ"
 excerpt: "こんにちは、制作の伊藤失格です。 新型コロナウイルス感染症対策として、studi …"
-cover: "/images/blog/wp-1720-cover.png"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/11/studio_inK_logo1.png"
 ---
 
 こんにちは、制作の伊藤失格です。

@@ -13,13 +13,16 @@ import {
   resolveSchoolSlug,
   schoolEntrySynopsis,
 } from '../../../utils/school-content';
-import { withBase } from '../../../utils/path';
+import { entryDigestKey } from '../../../utils/incremental-build';
 
 export async function getStaticPaths() {
   const entries = await getSchoolEntries();
-  return entries.filter((entry) => entry.data.page).map((entry) => ({
-    params: { slug: entry.id },
-  }));
+  return entries
+    .filter((entry) => entry.data.page)
+    .map((entry) => ({
+      params: { slug: entry.id },
+      cacheKey: entryDigestKey(entry),
+    }));
 }
 
 export const prerender = true;

@@ -5,7 +5,7 @@ author: "itoayumu"
 tags:
   - "お知らせ"
 excerpt: "2017年12月〜2018年4月まで上演した 転回社プロデュースvol.15「ジ …"
-cover: "/images/blog/wp-1445-cover.png"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/10/bd4d2318cf4166216b9b081d55f84cac.png"
 ---
 
 2017年12月〜2018年4月まで上演した 転回社プロデュースvol.15「ジョン王」。

@@ -8,9 +8,22 @@
     "dev": "astro dev",
     "dev:local": "bash scripts/dev-server.sh",
     "start": "npm run dev:local",
-    "build": "astro build",
-    "build:gh-pages": "GITHUB_PAGES=true astro build",
-    "build:production": "astro build",
+    "build": "node scripts/build-og-images.mjs && astro build",
+    "build:og": "node scripts/build-og-images.mjs",
+    "build:force": "node scripts/build-og-images.mjs && astro build --force",
+    "build:gh-pages": "node scripts/build-og-images.mjs && GITHUB_PAGES=true astro build",
+    "build:production": "node scripts/build-og-images.mjs && astro build",
+    "deploy": "node scripts/deploy-only.mjs",
+    "deploy:built": "node scripts/deploy-built-only.mjs",
+    "deploy:archive": "node scripts/deploy-ftp.mjs --archive-only",
+    "deploy:upload": "node scripts/deploy-ftp.mjs --skip-build --no-archive",
+    "deploy:upload:no-images": "node scripts/deploy-ftp.mjs --skip-build --no-archive --skip-images",
+    "deploy:upload:no-blog-images": "node scripts/deploy-ftp.mjs --skip-build --no-archive --skip-blog-images",
+    "deploy:sync": "node scripts/deploy-ftp.mjs --no-archive --skip-blog-images",
+    "deploy:html": "node scripts/deploy-ftp.mjs --no-archive --skip-blog-images --html-only --force",
+    "deploy:full": "node scripts/deploy-ftp.mjs --no-archive --skip-blog-images",
+    "deploy:legacy": "node scripts/deploy-ftp.mjs",
+    "deploy:dry-run": "node scripts/deploy-ftp.mjs --dry-run --skip-build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
@@ -22,11 +35,13 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.0",
     "@astrojs/node": "^11.1.5",
+    "@astrojs/sitemap": "^3.7.5",
     "astro": "^7.2.10",
     "remark-breaks": "^4.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "basic-ftp": "^5.3.1",
     "typescript": "^5.6.0"
   }
 }

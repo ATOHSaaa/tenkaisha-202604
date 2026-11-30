@@ -5,7 +5,7 @@ author: "itoayumu"
 tags:
   - "お知らせ"
 excerpt: "熊本市健軍文化ホールで開講される「けんぶん座」令和8年分の募集が始まりました。前 …"
-cover: "/images/blog/wp-4639-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2026/05/f5775ae5e17bfd5d33c7a45307ea1142-scaled.jpg"
 ---
 
 熊本市健軍文化ホールで開講される「けんぶん座」令和8年分の募集が始まりました。前回に引き続き、今回も転回社が講師を務めます。

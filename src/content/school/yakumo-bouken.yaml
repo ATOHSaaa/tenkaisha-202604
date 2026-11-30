@@ -4,8 +4,8 @@ synopsis: 漢字が大好きでちょっぴり内気な小学生・やくもが�
 targets:
   - 小学生
 duration: 約100分
-order: 5
-page: true
+order: 91
+page: false
 pamphlet:
   script:
     - oshiyama-shiho
@@ -29,6 +29,7 @@ pamphlet:
     - label: 料金
       value: 50万円（定額・目安）
       note: 規模・ご予算に合わせてご相談ください。
+  recordIntro: 2017年度から毎年10校程度の小・中学校・高等学校での芸術鑑賞事業の実施実績があります。
   appreciationTitle: 鑑賞の手引き
   appreciationParagraphs:
     - 海幸彦・山幸彦や因幡の白兎など、日本神話をモチーフにした冒険奇譚ミュージカルです。漢字が好きな主人公・やくもの視点で物語の世界を旅します。

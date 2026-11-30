@@ -5,6 +5,7 @@ import NewsList from './NewsList.astro';
 import NewsWithSidebar from './NewsWithSidebar.astro';
 import BlogPagination from './BlogPagination.astro';
 import {
+  blogEntryHref,
   blogEntryTags,
   getSortedBlogEntries,
   paginateBlogEntries,
@@ -32,7 +33,7 @@ const metaTitle = currentPage > 1 ? `稽古日誌（${currentPage}ページ目�
             items={items.map((b) => ({
               date: b.data.date,
               title: b.data.title,
-              href: `/blog/${b.id}/`,
+              href: blogEntryHref(b.id),
               image: b.data.cover,
               tags: blogEntryTags(b.data),
             }))}

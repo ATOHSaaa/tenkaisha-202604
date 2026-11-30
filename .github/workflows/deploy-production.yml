@@ -1,0 +1,60 @@
+# tenkai.org 本番（ヘテムル FTP）— main への push または手動実行で deploy:sync
+name: Deploy production (tenkai.org)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full_upload:
+        description: 差分を使わず dist を全件 FTP する
+        type: boolean
+        default: false
+
+concurrency:
+  group: production-ftp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Restore Astro incremental build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules/.astro
+            dist
+          key: ${{ runner.os }}-astro-incremental-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-astro-incremental-${{ hashFiles('package-lock.json') }}-
+            ${{ runner.os }}-astro-incremental-
+
+      - name: Build and FTP sync
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_SECURE: ${{ secrets.FTP_SECURE }}
+          FTP_SKIP_ARCHIVE: 'true'
+          FTP_FULL_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.full_upload && 'true' || '' }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASSWORD" ] || [ -z "$FTP_REMOTE_DIR" ]; then
+            echo "::error::GitHub Secrets に FTP_HOST / FTP_USER / FTP_PASSWORD / FTP_REMOTE_DIR を設定してください。"
+            exit 1
+          fi
+          npm run deploy:sync

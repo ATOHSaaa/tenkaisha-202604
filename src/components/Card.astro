@@ -16,6 +16,10 @@ interface Props {
   nextPerformanceDate?: Date;
   /** performanceHistory 由来の表示（例: 11月8日(土) 19:00） */
   nextPerformanceDateText?: string;
+  /** 複数回の公演日（1行1件） */
+  nextPerformanceDateLines?: string[];
+  /** 公演日ごとの暦日キー付き（クライアントで過去分を非表示） */
+  nextPerformanceScheduleDays?: { dayKey: string; label: string }[];
   /** time[datetime] 用（YYYY-MM-DD・JST 暦日） */
   nextPerformanceDateTime?: string;
   /** 日付ブロックの見出し（既定: 次回） */
@@ -43,8 +47,10 @@ const {
   badges: badgesProp,
   nextPerformanceDate,
   nextPerformanceDateText,
+  nextPerformanceDateLines: nextPerformanceDateLinesProp,
+  nextPerformanceScheduleDays,
   nextPerformanceDateTime,
-  nextDateLabel = '次回',
+  nextDateLabel = '',
   scheduleText,
   title,
   body,
@@ -63,8 +69,14 @@ const extAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {
 const fmtDate = (d: Date) =>
   `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 
+const nextPerformanceDateLines =
+  nextPerformanceDateLinesProp?.filter(Boolean) ??
+  (nextPerformanceDateText
+    ? nextPerformanceDateText.split(/\n+/).map((line) => line.trim()).filter(Boolean)
+    : []);
+
 function nextDateDisplay() {
-  if (nextPerformanceDateText) return nextPerformanceDateText;
+  if (nextPerformanceDateLines.length) return nextPerformanceDateLines[0];
   if (nextPerformanceDate) return fmtDate(nextPerformanceDate);
   return '';
 }
@@ -88,6 +100,9 @@ function resolveHref(raw?: string) {
 const imageSrc = image && !/^https?:\/\//i.test(image) ? withBase(image) : image;
 const deferImageLoad = deferImage && Boolean(imageSrc);
 const linkHref = resolveHref(href);
+const scheduleDayKeys = nextPerformanceScheduleDays?.map((slot) => slot.dayKey) ?? [];
+const useScheduleDays =
+  nextPerformanceScheduleDays && nextPerformanceScheduleDays.length > 0;
 ---
 
 <Tag
@@ -98,6 +113,8 @@ const linkHref = resolveHref(href);
     archiveLayout && 'card--archive',
   ]}
   href={linkHref}
+  data-schedule-card={useScheduleDays ? '' : undefined}
+  data-schedule-days={scheduleDayKeys.length > 0 ? scheduleDayKeys.join(',') : undefined}
   {...extAttrs}
 >
   {
@@ -209,12 +226,36 @@ const linkHref = resolveHref(href);
           </h3>
           {body && <p class="card__body">{body}</p>}
           {
-            nextPerformanceDate || nextPerformanceDateText ? (
+            nextPerformanceDate || nextPerformanceDateLines.length ? (
               <p class="card__next">
-                <span class="card__next-label">{nextDateLabel}</span>
-                <time class="card__next-date" datetime={nextDateDatetime()}>
-                  {nextDateDisplay()}
-                </time>
+                {nextDateLabel ? <span class="card__next-label">{nextDateLabel}</span> : null}
+                {
+                  useScheduleDays ? (
+                    <span class="card__next-dates">
+                      {nextPerformanceScheduleDays!.map((slot) => (
+                        <time
+                          class="card__next-date"
+                          datetime={slot.dayKey}
+                          data-schedule-day={slot.dayKey}
+                        >
+                          {slot.label}
+                        </time>
+                      ))}
+                    </span>
+                  ) : nextPerformanceDateLines.length > 0 ? (
+                    <span class="card__next-dates">
+                      {nextPerformanceDateLines.map((line) => (
+                        <time class="card__next-date" datetime={nextDateDatetime()}>
+                          {line}
+                        </time>
+                      ))}
+                    </span>
+                  ) : (
+                    <time class="card__next-date" datetime={nextDateDatetime()}>
+                      {nextDateDisplay()}
+                    </time>
+                  )
+                }
               </p>
             ) : scheduleText ? (
               <p class="card__next">
@@ -271,12 +312,36 @@ const linkHref = resolveHref(href);
     !sidebarLayout &&
       !classFlyerLayout &&
       !archiveLayout &&
-      (nextPerformanceDate ? (
+      (nextPerformanceDate || nextPerformanceDateLines.length ? (
         <p class="card__next">
-          <span class="card__next-label">{nextDateLabel}</span>
-          <time class="card__next-date" datetime={nextDateDatetime()}>
-            {nextDateDisplay()}
-          </time>
+          {nextDateLabel ? <span class="card__next-label">{nextDateLabel}</span> : null}
+          {
+            useScheduleDays ? (
+              <span class="card__next-dates">
+                {nextPerformanceScheduleDays!.map((slot) => (
+                  <time
+                    class="card__next-date"
+                    datetime={slot.dayKey}
+                    data-schedule-day={slot.dayKey}
+                  >
+                    {slot.label}
+                  </time>
+                ))}
+              </span>
+            ) : nextPerformanceDateLines.length > 0 ? (
+              <span class="card__next-dates">
+                {nextPerformanceDateLines.map((line) => (
+                  <time class="card__next-date" datetime={nextDateDatetime()}>
+                    {line}
+                  </time>
+                ))}
+              </span>
+            ) : (
+              <time class="card__next-date" datetime={nextDateDatetime()}>
+                {nextDateDisplay()}
+              </time>
+            )
+          }
         </p>
       ) : scheduleText ? (
         <p class="card__next">

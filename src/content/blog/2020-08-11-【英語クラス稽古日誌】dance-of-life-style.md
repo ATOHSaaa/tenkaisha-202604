@@ -6,7 +6,7 @@ tags:
   - "お知らせ"
   - "英語クラス"
 excerpt: "今日は、前回やった、キャロラインの一日の確認をして、全て音に乗せて喋れるようにし …"
-cover: "/images/blog/wp-1848-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/08/e97577ffe0e2fe5d4629c62579e4b631-scaled.jpg"
 ---
 
 今日は、前回やった、キャロラインの一日の確認をして、全て音に乗せて喋れるようにしました。
@@ -19,12 +19,12 @@ cover: "/images/blog/wp-1848-cover.jpg"
 
 最後にはキャロラインの一日をダンスしながら伝える短い動画を完成させることができました。
 
-![](/images/blog/wp-1848-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/08/e97577ffe0e2fe5d4629c62579e4b631-scaled.jpg)
 
 また、これまで取り組んできたシェイクスピアのテンペストの新しいエアリエルの曲も練習しました。
 
 オンラインでセリフを何回も練習していた成果もあって、初めて聞いた曲だったけど、どこを誰が歌っているのか、台詞の内容でわかようになっており講師陣もその成長ぶりに驚かされました。
 
-![](/images/blog/wp-1848-2.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/08/b52d96fce633122f12a61edee3bb7d0b-scaled.jpg)
 
 8月からもまた頑張るぞー！！

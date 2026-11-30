@@ -5,7 +5,7 @@ author: "itoayumu"
 tags:
   - "お知らせ"
 excerpt: "in.K.Musical Studio ジュニアクラス 募集！ 毎週2〜4回st …"
-cover: "/images/blog/wp-873-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2018/08/d1R6OApE.jpg"
 ---
 
 in.K.Musical Studio

@@ -5,16 +5,16 @@ author: "fujinominami"
 tags:
   - "英語クラス"
 excerpt: "9/18(金)の稽古では、自分の好きな教科の劇を作りました。好きな教科に上がった …"
-cover: "/images/blog/wp-1937-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/09/IMG_6081-scaled.jpg"
 ---
 
 9/18(金)の稽古では、自分の好きな教科の劇を作りました。好きな教科に上がったのは、書道や音楽、国語、歴史でした。書道では最近覚えた千(thousand)を筆で書いているところを表したり
 
-![](/images/blog/wp-1937-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/09/IMG_5053-scaled.jpg)
 
 音楽では以前練習したHead Shoulder knees and touesを歌ったりしました。
 
-![](/images/blog/wp-1937-2.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/09/IMG_6081-scaled.jpg)
 
 また、国語では桃太郎のダイジェストをやったり、歴史では熊本城を外国人に説明したりするシーンを作りました。これまで使った表現をたくさん使って劇を作ることができたのでよかったです。
 

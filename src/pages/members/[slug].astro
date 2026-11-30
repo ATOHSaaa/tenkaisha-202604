@@ -9,6 +9,7 @@ import {
   getMemberBySlug,
   getMembers,
   isMemberNameplate,
+  membersDetailPublished,
   splitMemberDetailRole,
   splitMemberDisplayName,
 } from '../../utils/members-content';
@@ -16,8 +17,10 @@ import { memberBioPlainText } from '../../utils/member-bio';
 import { withBase } from '../../utils/path';
 
 export function getStaticPaths() {
+  if (!membersDetailPublished) return [];
   return getMembers().map((m) => ({
     params: { slug: m.slug },
+    cacheKey: `member:${m.slug}`,
   }));
 }
 

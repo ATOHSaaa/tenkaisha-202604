@@ -5,6 +5,8 @@
  *
  *   node scripts/wp-import-posts.mjs
  *   node scripts/wp-import-posts.mjs --dry-run
+ *
+ * 画像は既定で ink 上の URL のまま（WP_IMPORT_LOCALIZE_IMAGES=true で public/images/blog へ保存）。
  */
 
 import {
@@ -57,6 +59,15 @@ const IMAGE_DIR = join(ROOT, 'public/images/blog');
 const WP = (process.env.WP_REST_BASE ?? 'https://ink.tenkai.org/wp-json/wp/v2').replace(/\/$/, '');
 
 const dryRun = process.argv.includes('--dry-run');
+
+function envFlag(name, defaultValue = false) {
+  const v = process.env[name];
+  if (v === undefined || v === '') return defaultValue;
+  return /^(1|true|yes|on)$/i.test(v);
+}
+
+const LOCALIZE_IMAGES =
+  process.argv.includes('--localize-images') || envFlag('WP_IMPORT_LOCALIZE_IMAGES');
 
 /** 取り込み前に削除するモック記事（WP 取り込みで置き換え） */
 const MOCK_BLOG_FILES = new Set([
@@ -275,25 +286,39 @@ function removeMockPosts() {
   }
 }
 
+/** WordPress 表示名の表記ゆれ（例: 佳乃子坂口 → 坂口佳乃子） */
+function normalizeAuthorName(name) {
+  const n = (name ?? '').trim();
+  if (n === '佳乃子坂口') return '坂口佳乃子';
+  return n || '転回社';
+}
+
 async function importPost(post) {
   const title = stripTags(post.title?.rendered ?? '');
   const html = post.content?.rendered ?? '';
   const date = post.date.slice(0, 10);
-  const author = post._embedded?.author?.[0]?.name ?? '転回社';
+  const author = normalizeAuthorName(post._embedded?.author?.[0]?.name);
   const tags = wpCategoriesAsTags(post);
   const excerptRaw = stripTags(post.excerpt?.rendered ?? '');
   const excerpt = excerptRaw.length > 160 ? `${excerptRaw.slice(0, 157)}…` : excerptRaw;
 
   const assetKey = `wp-${post.id}`;
-  const urlMap = await localizeImages(html, assetKey);
+  const urlMap = LOCALIZE_IMAGES ? await localizeImages(html, assetKey) : new Map();
   let body = htmlToMarkdown(html);
-  body = rewriteImageUrls(body, urlMap);
+  if (urlMap.size > 0) body = rewriteImageUrls(body, urlMap);
 
   const featuredUrl = pickFeaturedUrl(post);
-  let cover = featuredUrl ? await localizeCover(featuredUrl, assetKey) : null;
+  let cover = null;
+  if (featuredUrl && isLocalizableImageUrl(featuredUrl)) {
+    cover = LOCALIZE_IMAGES
+      ? await localizeCover(featuredUrl, assetKey)
+      : featuredUrl;
+  }
   if (!cover) {
-    const firstInline = [...urlMap.values()][0];
-    if (firstInline) cover = firstInline;
+    const firstInline = collectInlineImages(html).find(isLocalizableImageUrl);
+    if (firstInline) {
+      cover = LOCALIZE_IMAGES ? (urlMap.get(firstInline) ?? null) : firstInline;
+    }
   }
 
   const filename = postFilename(post);
@@ -308,7 +333,10 @@ async function importPost(post) {
 }
 
 async function main() {
-  console.log(dryRun ? 'dry-run' : 'importing blog posts…');
+  console.log(
+    dryRun ? 'dry-run' : 'importing blog posts…',
+    LOCALIZE_IMAGES ? '(images → public/images/blog)' : '(images → ink URLs)',
+  );
   if (!dryRun) removeMockPosts();
 
   const posts = await fetchAllPosts();

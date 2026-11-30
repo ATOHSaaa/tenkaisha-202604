@@ -5,9 +5,11 @@ import { withBase } from '../utils/path';
 interface Props {
   currentPage: number;
   totalPages: number;
+  /** ページ番号 → パス（省略時は /blog/ 一覧） */
+  hrefForPage?: (page: number) => string;
 }
 
-const { currentPage, totalPages } = Astro.props;
+const { currentPage, totalPages, hrefForPage = blogArchiveHref } = Astro.props;
 const showNav = totalPages > 1;
 ---
 
@@ -16,7 +18,7 @@ const showNav = totalPages > 1;
     <nav class="blog-pagination" aria-label="ブログ一覧のページ送り">
       {
         currentPage > 1 ? (
-          <a class="blog-pagination__edge" href={withBase(blogArchiveHref(currentPage - 1))}>
+          <a class="blog-pagination__edge" href={withBase(hrefForPage(currentPage - 1))}>
             前へ
           </a>
         ) : (
@@ -31,7 +33,7 @@ const showNav = totalPages > 1;
       </p>
       {
         currentPage < totalPages ? (
-          <a class="blog-pagination__edge" href={withBase(blogArchiveHref(currentPage + 1))}>
+          <a class="blog-pagination__edge" href={withBase(hrefForPage(currentPage + 1))}>
             次へ
           </a>
         ) : (

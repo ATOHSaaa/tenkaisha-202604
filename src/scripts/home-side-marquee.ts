@@ -35,7 +35,7 @@ function wordsForColumn(index: number): readonly string[] {
 }
 
 function getMeasureProbe(): HTMLDivElement {
-  // ClientRouter は body を差し替える。前回の計測ノードは切り離され offsetWidth が 0 になる。
+  // bfcache 復帰時は計測ノードが DOM から切り離されることがある。
   if (!measureProbe || !measureProbe.isConnected) {
     measureProbe = document.createElement('div');
     measureProbe.className = 'home-side-marquee__columns';
@@ -268,24 +268,13 @@ function bindHomeSideMarqueeLifecycle(): void {
   if (lifecycleBound) return;
   lifecycleBound = true;
 
-  document.addEventListener('astro:before-preparation', () => {
-    if (document.querySelector('.home')) teardownHomeSideMarquees();
-  });
-
-  document.addEventListener('astro:after-swap', () => {
-    if (!document.querySelector('.home')) return;
-    requestAnimationFrame(() => {
-      initHomeSideMarquees();
-    });
-  });
-
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted || !document.querySelector('.home')) return;
     initHomeSideMarquees();
   });
 }
 
-/** トップ: 左右ガター縦マーキー（ClientRouter で戻ったときも再初期化） */
+/** トップ: 左右ガター縦マーキー */
 export function initHomeSideMarquees(): void {
   bindHomeSideMarqueeLifecycle();
 

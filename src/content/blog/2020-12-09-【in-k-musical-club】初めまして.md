@@ -5,10 +5,10 @@ author: "yuiko"
 tags:
   - "熊本ミュージカルクラブ"
 excerpt: "みなさん初めまして。 in.K. Musical Club でファ …"
-cover: "/images/blog/wp-2012-cover.jpeg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/12/23A1587D-31A3-4A5D-B1A6-8F36E7CD6CEF.jpeg"
 ---
 
-![](/images/blog/wp-2012-1.jpeg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/12/23A1587D-31A3-4A5D-B1A6-8F36E7CD6CEF.jpeg)
 
  
 

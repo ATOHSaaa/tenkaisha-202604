@@ -9,6 +9,7 @@ export type ClassMediaRecord = {
   period: string;
   program: string;
   outlet: string;
+  outletHref?: string;
 };
 
 /** YYYY-MM → YYYY.MM */

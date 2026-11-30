@@ -1,5 +1,6 @@
 ---
 import FooterBrandCube from './FooterBrandCube.astro';
+import { membersSectionPublished } from '../data/site';
 import { withBase } from '../utils/path';
 
 // フッター。SNSリンク先は site.ts の social と揃える。
@@ -8,16 +9,18 @@ const social: { label: string; url: string }[] = [
   { label: 'Instagram', url: 'https://www.instagram.com/tenkaisha/' },
 ];
 
+const aboutNavItems = [
+  { label: '転回社について', href: '/about/' },
+  ...(membersSectionPublished ? [{ label: '劇団員紹介', href: '/members/' }] : []),
+  { label: '演劇と教育', href: '/education/' },
+  { label: '法人の方へ', href: '/for-organizations/' },
+  { label: 'お問い合わせ', href: '/contact/' },
+];
+
 const nav: { heading: string; items: { label: string; href: string }[] }[] = [
   {
     heading: '転回社について',
-    items: [
-      { label: '転回社について', href: '/about/' },
-      { label: '劇団員紹介', href: '/members/' },
-      { label: '演劇と教育', href: '/education/' },
-      { label: '法人の方へ', href: '/for-organizations/' },
-      { label: 'お問い合わせ', href: '/contact/' },
-    ],
+    items: aboutNavItems,
   },
   {
     heading: '活動',
@@ -39,7 +42,7 @@ const nav: { heading: string; items: { label: string; href: string }[] }[] = [
         <address class="site-footer__addr">
           <span>〒862-0950</span>
           <span>熊本県熊本市中央区水前寺 1-32-28-202</span>
-          <span>TEL 080-1770-8318 / FAX 096-323-7267</span>
+          <span>TEL 080-5289-9734 / FAX 096-323-7267</span>
           <span>
             <a href="mailto:office@tenkai.org">office@tenkai.org</a>
           </span>

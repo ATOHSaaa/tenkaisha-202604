@@ -5,7 +5,7 @@ author: "itoayumu"
 tags:
   - "お知らせ"
 excerpt: "かねてよりご案内を差し上げていた1/22(土), 23(日)の「睦月のコンサート …"
-cover: "/images/blog/wp-2560-cover.png"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/11/studio_inK_logo1.png"
 ---
 
 かねてよりご案内を差し上げていた1/22(土), 23(日)の「睦月のコンサート」につきまして、公演を延期とさせていただくこととなりました。 ご予約いただいているお客様、楽しみにして下さっていた皆様には大変申し訳ありません。

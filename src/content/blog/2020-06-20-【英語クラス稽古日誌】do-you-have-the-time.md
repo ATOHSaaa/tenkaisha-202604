@@ -5,10 +5,10 @@ author: "itoayumu"
 tags:
   - "英語クラス"
 excerpt: "最近は雨の日が続いてちょっと落ち込んでしまう日も。でもそんな時に見える虹はとって …"
-cover: "/images/blog/wp-1784-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/0cd864550951e7111ba9ae1c4ab7c82a-4.jpg"
 ---
 
-![](/images/blog/wp-1784-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/0cd864550951e7111ba9ae1c4ab7c82a-4.jpg)
 
 最近は雨の日が続いてちょっと落ち込んでしまう日も。でもそんな時に見える虹はとっても素敵ですよね。
 

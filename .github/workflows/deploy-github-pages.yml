@@ -30,6 +30,17 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Restore Astro incremental build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules/.astro
+            dist
+          key: ${{ runner.os }}-astro-incremental-gh-pages-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-astro-incremental-gh-pages-${{ hashFiles('package-lock.json') }}-
+            ${{ runner.os }}-astro-incremental-gh-pages-
+
       - name: Build
         run: npm run build:gh-pages
 

@@ -143,6 +143,7 @@ const classes = defineCollection({
           period: z.string(),
           program: z.string(),
           outlet: z.string(),
+          outletHref: z.string().url().optional(),
         }),
       )
       .optional(),

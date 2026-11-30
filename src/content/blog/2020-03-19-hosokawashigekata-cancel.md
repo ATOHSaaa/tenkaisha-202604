@@ -5,7 +5,7 @@ author: "itoayumu"
 tags:
   - "お知らせ"
 excerpt: "3月22、28、29日に上演を予定しておりました、歴史発見ミュージカル「細川重賢 …"
-cover: "/images/blog/wp-1708-cover.png"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/11/studio_inK_logo1.png"
 ---
 
 3月22、28、29日に上演を予定しておりました、歴史発見ミュージカル「細川重賢一代記」につきまして。

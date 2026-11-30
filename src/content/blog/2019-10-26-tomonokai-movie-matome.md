@@ -5,7 +5,7 @@ author: "itoayumu"
 tags:
   - "お知らせ"
 excerpt: "友の会賛助会員さまがご覧いただける公演動画をまとめました。 お時間のあるときに、 …"
-cover: "/images/blog/wp-1450-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2018/08/d1R6OApE.jpg"
 ---
 
 友の会賛助会員さまがご覧いただける公演動画をまとめました。

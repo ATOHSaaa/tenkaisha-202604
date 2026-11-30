@@ -5,7 +5,7 @@ author: "fujinominami"
 tags:
   - "英語クラス"
 excerpt: "10/30(金)は、仮装をして、ハロウィンパーティーをしました。前回自分たちで考 …"
-cover: "/images/blog/wp-1974-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/11/8573e8996cd2d1d57663c8b10ed9a8a2-scaled.jpg"
 ---
 
 10/30(金)は、仮装をして、ハロウィンパーティーをしました。前回自分たちで考えたplanを元にゲームをしたり、クイズを出し合ったりしました。
@@ -18,4 +18,4 @@ cover: "/images/blog/wp-1974-cover.jpg"
 
 Trick or Treat!!
 
-![](/images/blog/wp-1974-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/11/0cd864550951e7111ba9ae1c4ab7c82a-scaled.jpg)

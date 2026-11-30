@@ -3,25 +3,55 @@ import NotFoundPage from '../../components/NotFoundPage.astro';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PerformanceArticle from '../../components/PerformanceArticle.astro';
+import Card from '../../components/Card.astro';
+import StagesArchiveYear from '../../components/StagesArchiveYear.astro';
 import { getCollection, getEntry, render } from 'astro:content';
-import { eventDetailBadges, isPerformanceEntry } from '../../utils/event-content';
+import {
+  BADGE_FILTER_IDS,
+  eventDetailBadges,
+  eventEntryCardProps,
+  groupArchiveEntriesByYear,
+  isPerformanceEntry,
+  partitionEventList,
+  stageEntryCardSynopsis,
+  summarizeArchiveYearGroups,
+} from '../../utils/event-content';
 import { formatShowTitle } from '../../utils/titles';
 import { withBase } from '../../utils/path';
+import { entryDigestKey, stagesIndexCacheKey } from '../../utils/incremental-build';
 
 export async function getStaticPaths() {
   const entries = await getCollection('stages');
-  return entries.map((entry) => ({
-    params: { slug: entry.id },
-  }));
+  const indexKey = await stagesIndexCacheKey();
+  return [
+    { params: { slug: undefined }, cacheKey: indexKey },
+    ...entries.map((entry) => ({
+      params: { slug: entry.id },
+      cacheKey: entryDigestKey(entry),
+    })),
+  ];
 }
 
 export const prerender = true;
 
 const slugParam = Astro.params.slug;
 const slug = Array.isArray(slugParam) ? slugParam.join('/') : slugParam;
+const isIndex = !slug;
 
-const entry = slug ? await getEntry('stages', slug) : undefined;
-const notFound = !slug || !entry;
+const allStages = isIndex ? await getCollection('stages') : [];
+const listPartition = isIndex ? partitionEventList(allStages) : null;
+const stageCards = listPartition
+  ? [...listPartition.currentPerformances, ...listPartition.currentEvents]
+  : [];
+const archiveYearGroups = isIndex ? groupArchiveEntriesByYear(allStages) : [];
+const hasCurrent = stageCards.length > 0;
+const hasArchiveYears = archiveYearGroups.length > 0;
+const archiveSummary = isIndex ? summarizeArchiveYearGroups(archiveYearGroups) : null;
+const badgeFilterIdsJson = JSON.stringify(BADGE_FILTER_IDS);
+const stagesFilterBase = withBase('/stages/filter/');
+
+const entry = !isIndex && slug ? await getEntry('stages', slug) : undefined;
+const notFound = !isIndex && !entry;
 
 if (notFound) {
   Astro.response.status = 404;
@@ -29,18 +59,104 @@ if (notFound) {
 
 const showTitle = entry ? formatShowTitle(entry.data.title) : '';
 const performanceEntry = entry && isPerformanceEntry(entry) ? entry : null;
-const isPerformance = Boolean(performanceEntry);
 const detailBadges = entry ? eventDetailBadges(entry.data) : [];
 
 let EventContent: Awaited<ReturnType<typeof render>>['Content'] | null = null;
-if (entry && !isPerformance) {
+if (entry && !isPerformanceEntry(entry)) {
   ({ Content: EventContent } = await render(entry));
 }
 
 ---
 
 {
-  notFound ? (
+  isIndex ? (
+    <Base
+      title="公演・イベント"
+      description="転回社の公演・イベント。これからの公演・イベントと、これまでの記録。"
+      scrollReveal={false}
+    >
+      <div class="events-page">
+        <PageHeader jp="公演・イベント" />
+        {
+          !hasCurrent && !hasArchiveYears ? (
+            <section class="section">
+              <div class="container">
+                <p class="empty">公演・イベントの情報はまだありません。</p>
+              </div>
+            </section>
+          ) : (
+            <section class="section">
+              <div class="container">
+                <>
+                  {
+                    hasCurrent && (
+                      <>
+                        <h2 class="section-title">これから</h2>
+                        <div class="subsection">
+                          <p class="empty" hidden data-schedule-stages-empty>
+                            該当する公演・イベントはありません。
+                          </p>
+                          <div
+                            class="grid-events grid-long-run grid-events--pair"
+                            data-schedule-current-grid
+                          >
+                            {stageCards.map((entry) => (
+                              <Card
+                                layout="sidebar"
+                                href={`/stages/${entry.id}/`}
+                                image={entry.data.cover}
+                                title={entry.data.title}
+                                body={stageEntryCardSynopsis(entry) || undefined}
+                                {...eventEntryCardProps(entry.data)}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </>
+                    )
+                  }
+                  {
+                    hasArchiveYears && (
+                      <>
+                        <h2 class="section-title events-archive__section-title">
+                          <span class="events-archive__heading-label">これまで</span>
+                          <span class="events-archive__year-stats">
+                            <span class="events-archive__year-stat-num">{archiveSummary!.worksCount}</span>
+                            Works /
+                            <span class="events-archive__year-stat-num">{archiveSummary!.stagesCount}</span>
+                            Stages
+                          </span>
+                        </h2>
+                        <div class="events-archive">
+                          {archiveYearGroups.map((group) => (
+                            <StagesArchiveYear group={group} />
+                          ))}
+                        </div>
+                      </>
+                    )
+                  }
+                </>
+              </div>
+            </section>
+          )
+        }
+      </div>
+      <script is:inline define:vars={{ badgeFilterIdsJson, stagesFilterBase }}>
+        (() => {
+          const badge = new URLSearchParams(window.location.search).get('badge');
+          if (!badge) return;
+          const ids = JSON.parse(badgeFilterIdsJson);
+          if (!ids.includes(badge)) return;
+          window.location.replace(`${stagesFilterBase}${encodeURIComponent(badge)}/`);
+        })();
+      </script>
+      <script>
+        import { initEventsPageDeferImages } from '../../scripts/events-page-defer-images';
+
+        initEventsPageDeferImages();
+      </script>
+    </Base>
+  ) : notFound ? (
     <NotFoundPage />
   ) : performanceEntry ? (
     <Base title={showTitle} scrollReveal={false}>

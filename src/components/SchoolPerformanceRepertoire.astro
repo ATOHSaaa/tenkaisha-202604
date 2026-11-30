@@ -7,7 +7,7 @@ import {
 import SchoolRepertoireWork from './SchoolRepertoireWork.astro';
 import SchoolTargetPills from './SchoolTargetPills.astro';
 
-const entries = await getSchoolEntries();
+const entries = (await getSchoolEntries()).filter(schoolEntryHasPage);
 ---
 
 <h2 id="school-repertoire-heading">演目一覧</h2>
@@ -111,8 +111,4 @@ const entries = await getSchoolEntries();
 
   initSchoolRepertoireEnter();
   initSchoolRepertoireScrollShell();
-  document.addEventListener('astro:page-load', () => {
-    initSchoolRepertoireEnter();
-    initSchoolRepertoireScrollShell();
-  });
 </script>

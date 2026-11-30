@@ -8,7 +8,7 @@ default:
   lines:
     - 詳細資料の送付、お打ち合わせのご提案をいたします。
     - まずはお気軽にお問い合わせください。
-  formUrl: https://docs.google.com/forms/d/e/XXXXXXX/viewform
+  formUrl: https://docs.google.com/forms/d/e/1FAIpQLScfCoubZZZzGu2XjUOv5VVuH1PtGDB7w2Occ1It4BGYvpv5xQ/viewform
   href: /contact/
   buttonLabel: お問い合わせ
 

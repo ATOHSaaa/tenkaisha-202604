@@ -5,10 +5,10 @@ author: "itoayumu"
 tags:
   - "お知らせ"
 excerpt: "10月5、6日に上演したKomatsuno Unit / 転回社 第三回公演「ミ …"
-cover: "/images/blog/wp-1442-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/10/cc84ccca7a51c9324627f4d55d7150c7.jpg"
 ---
 
-![](/images/blog/wp-1442-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/10/cc84ccca7a51c9324627f4d55d7150c7.jpg)
 
 10月5、6日に上演したKomatsuno Unit / 転回社 第三回公演「ミュージカル ロミオとおてもやん」。
 

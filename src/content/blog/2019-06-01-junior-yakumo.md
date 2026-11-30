@@ -5,7 +5,7 @@ author: "itoayumu"
 tags:
   - "ジュニアクラス"
 excerpt: "ジュニアクラス初めての大舞台、5月18・19日、男女共同参画センターはあもにいで …"
-cover: "/images/blog/wp-1206-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/05/DSCF9213-1.jpg"
 ---
 
 ジュニアクラス初めての大舞台、5月18・19日、男女共同参画センターはあもにいでの「やくもの冒険」出演、無事終了しました。
@@ -14,17 +14,17 @@ cover: "/images/blog/wp-1206-cover.jpg"
 
 （本番よりも、4月に演出家の亀井先生にみせたときのほうが緊張した、という声も！）
 
-![](/images/blog/wp-1206-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/05/DSCF9213-1-1024x683.jpg)
 
-![](/images/blog/wp-1206-2.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/05/DSCF9221-1024x683.jpg)
 
-![](/images/blog/wp-1206-3.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/05/DSCF9223-1024x683.jpg)
 
-![](/images/blog/wp-1206-4.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/05/DSCF9226-1024x683.jpg)
 
 楽屋や舞台袖では、6年生ズがみんなをまとめてくれました♪
 
-![](/images/blog/wp-1206-5.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/05/IMG_2057-768x1024.jpg)
 
 事故や怪我もなく、楽しく舞台に立てて、本当によかったです！
 
@@ -44,4 +44,4 @@ cover: "/images/blog/wp-1206-cover.jpg"
 
 詳細は、以下のチラシをご覧ください。
 
-![](/images/blog/wp-1206-6.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2019/04/9937ec43db0ba48c64f507ad7f9aa93a.jpg)

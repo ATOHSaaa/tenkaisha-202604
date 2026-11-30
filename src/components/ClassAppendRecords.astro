@@ -62,7 +62,17 @@ const media = withYearSeparators(sortClassRecordsByMonth(mediaAppearances));
                 <tr class:list={[{ 'class-records__year-sep': yearSep }]}>
                   <td>{row.period}</td>
                   <td>{row.program}</td>
-                  <td>{row.outlet}</td>
+                  <td>
+                    {
+                      row.outletHref ? (
+                        <a href={row.outletHref} target="_blank" rel="noopener noreferrer">
+                          {row.outlet}
+                        </a>
+                      ) : (
+                        row.outlet
+                      )
+                    }
+                  </td>
                 </tr>
               ))
             }

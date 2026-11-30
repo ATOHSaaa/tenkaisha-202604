@@ -12,10 +12,15 @@ import {
   parseBadgeFilter,
   partitionEventList,
 } from '../../../utils/event-content';
+import { collectionDigestKey } from '../../../utils/incremental-build';
 
 export async function getStaticPaths() {
+  const allStages = await getCollection('stages');
+  const stagesKey = collectionDigestKey(allStages, 'stages');
+
   return BADGE_FILTER_IDS.map((badge) => ({
     params: { badge },
+    cacheKey: `${stagesKey}:badge:${badge}`,
   }));
 }
 

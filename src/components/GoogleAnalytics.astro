@@ -1,0 +1,18 @@
+---
+import { GA_MEASUREMENT_ID } from '../utils/analytics';
+
+const { measurementId = GA_MEASUREMENT_ID } = Astro.props;
+---
+
+<script
+  is:inline
+  async
+  src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+<script is:inline define:vars={{ measurementId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', measurementId);
+</script>

@@ -5,14 +5,18 @@ import {
   getBlogTotalPages,
   getSortedBlogEntries,
 } from '../../../utils/blog-archive';
+import { collectionDigestKey } from '../../../utils/incremental-build';
 
 export async function getStaticPaths() {
   const entries = await getSortedBlogEntries();
   const totalPages = getBlogTotalPages(entries.length);
   if (totalPages <= 1) return [];
 
+  const listKey = collectionDigestKey(entries, 'blog-list');
+
   return Array.from({ length: totalPages - 1 }, (_, i) => ({
     params: { page: String(i + 2) },
+    cacheKey: `${listKey}:p${i + 2}`,
   }));
 }
 

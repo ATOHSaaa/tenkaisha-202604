@@ -1,3 +1,5 @@
+import { membersSectionPublished } from './site';
+
 /** グローバルヘッダー用ナビ（主要下層ページ） */
 export type SiteNavItem = { label: string; href: string };
 
@@ -8,7 +10,7 @@ export function isSiteNavCurrent(currentPath: string, href: string): boolean {
   return currentPath === base || currentPath.startsWith(`${base}/`);
 }
 
-export const siteHeaderNav: SiteNavItem[] = [
+const siteHeaderNavAll: SiteNavItem[] = [
   { label: '公演・イベント', href: '/stages/' },
   { label: 'おしらせ', href: '/news/' },
   { label: '開講クラス', href: '/classes/' },
@@ -17,3 +19,7 @@ export const siteHeaderNav: SiteNavItem[] = [
   { label: '法人の方へ', href: '/for-organizations/' },
   { label: 'お問い合わせ', href: '/contact/' },
 ];
+
+export const siteHeaderNav = siteHeaderNavAll.filter(
+  (item) => item.href !== '/members/' || membersSectionPublished,
+);

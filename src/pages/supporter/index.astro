@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { friendsIntro } from '../../data/site';
+import { friendsIntro, contactFormUrl } from '../../data/site';
 
 const fanboxUrl = 'https://www.pixiv.net/fanbox/creator/38362401';
 ---
@@ -44,7 +44,7 @@ const fanboxUrl = 'https://www.pixiv.net/fanbox/creator/38362401';
       <h2>お問い合わせ</h2>
       <p>
         ご不明な点がございましたら、公演会場の受付スタッフにお気軽にお尋ねください。Webからのお問い合わせは
-        <a href="/contact/">お問い合わせフォーム</a>
+        <a href={contactFormUrl} target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>
         もご利用いただけます。
       </p>
 

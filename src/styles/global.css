@@ -187,6 +187,53 @@ html:not([data-scroll-motion="on"]) .home .section--classes.scroll-reveal-bg {
   transition: none !important;
 }
 
+/* OS「視差効果を減らす」— data-scroll-motion より先に CSS だけでも止める */
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__marquee-track,
+  .home-news-marquee__track,
+  .home-side-marquee__col-track {
+    animation: none !important;
+  }
+
+  .home-hero__img--primary,
+  .home-hero__img--alt,
+  .home-hero__img--third {
+    animation: none !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .page-header__eyecatch,
+  .page-header__eyecatch.page-header__eyecatch--ready {
+    visibility: visible !important;
+  }
+
+  .page-header__eyecatch-char,
+  .page-header__eyecatch-char.page-header__eyecatch-char--enter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .home .section--home-activities.scroll-reveal-bg {
+    background-color: var(--home-activities-bg) !important;
+    transition: none !important;
+  }
+
+  .home .section--classes.scroll-reveal-bg {
+    background-color: var(--home-classes-bg) !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --page-main-pt: clamp(16px, 4vw, 24px);
@@ -816,6 +863,20 @@ a.card:focus-visible {
   width: 100%;
 }
 
+.card__next-dates {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2em;
+  width: 100%;
+  min-width: 0;
+}
+
+.card__next-dates .card__next-date {
+  width: auto;
+  max-width: 100%;
+}
+
 .card__next-date--schedule {
   font-size: clamp(17px, 2vw, 22px);
   line-height: 1.4;
@@ -1266,7 +1327,7 @@ a.card:focus-visible {
     height: auto;
     min-height: 0;
     grid-template-rows: auto;
-    padding: var(--space-4) var(--space-5) var(--space-5);
+    padding: clamp(16px, 4vw, 22px) var(--space-5) var(--space-5);
     box-sizing: border-box;
   }
 
@@ -1711,7 +1772,7 @@ a.card:focus-visible {
   height: auto;
   min-height: 0;
   box-sizing: border-box;
-  padding-top: var(--space-2);
+  padding-top: clamp(14px, 2.8vw, 20px);
   padding-inline: var(--space-4);
   padding-bottom: var(--space-4);
   --card-pad-effective: var(--space-4);
@@ -1832,7 +1893,7 @@ a.card:focus-visible {
 .grid-events .card--sidebar .card__meta .card__next {
   display: flex;
   flex-direction: row;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: flex-start;
   align-items: baseline;
   gap: 0.4em;
@@ -1841,8 +1902,10 @@ a.card:focus-visible {
   text-align: left;
   width: 100%;
   min-width: 0;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
   align-self: flex-start;
+  overflow-wrap: anywhere;
 }
 
 .grid-long-run .card--sidebar .card__meta .card__next-label,
@@ -1850,6 +1913,8 @@ a.card:focus-visible {
 .grid-long-run .card--sidebar .card__meta .card__next-date,
 .grid-events .card--sidebar .card__meta .card__next-date {
   width: auto;
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--font-news-title);
   font-size: clamp(14px, 1.45vw, 17px);
   font-weight: 800;
@@ -1863,6 +1928,12 @@ a.card:focus-visible {
 .grid-events .card--sidebar .card__meta .card__next-date {
   text-decoration: underline;
   text-underline-offset: 0.12em;
+}
+
+.grid-long-run .card--sidebar .card__meta .card__next-dates,
+.grid-events .card--sidebar .card__meta .card__next-dates {
+  width: 100%;
+  min-width: 0;
 }
 
 @media (min-width: 961px) {
@@ -2036,7 +2107,7 @@ a.card:focus-visible {
     order: 5;
     display: flex;
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: baseline;
     gap: 0.35em;
@@ -2045,7 +2116,9 @@ a.card:focus-visible {
     text-align: center;
     width: 100%;
     min-width: 0;
-    white-space: nowrap;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
     align-self: center;
   }
 }
@@ -2095,6 +2168,10 @@ a.card:focus-visible {
   font-weight: 500;
   line-height: 1.9;
   color: var(--fg);
+}
+
+.prose :is(strong, b) {
+  font-weight: 700;
 }
 
 .prose > * + *:not(.page-contact-cta):not(h2):not(h3) {
@@ -3065,6 +3142,21 @@ a.school-repertoire-card:focus-visible {
   margin-top: var(--space-3);
 }
 
+.school-piece-sheet__music {
+  margin: var(--space-2) 0 0;
+  font-size: clamp(18px, 2.35vw, 21px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.school-piece-sheet__music span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--fg);
+}
+
 @media (max-width: 820px) {
   .school-piece-sheet__grid {
     grid-template-columns: 1fr;
@@ -3323,9 +3415,13 @@ a.activity-card.scroll-reveal--visible:focus-visible {
 
 /* ---------- Accessibility / Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -3789,6 +3885,8 @@ html[data-scroll-motion="off"] *:not(.site-header__motion-switch-fill) {
   height: clamp(100px, 18vw, 168px);
   width: auto;
   flex-shrink: 0;
+  transform: rotate(var(--header-cube-rotate, 0deg));
+  transform-origin: 50% 54%;
 }
 
 .site-footer__brand-link {
@@ -5258,8 +5356,42 @@ html[data-scroll-motion="off"] .page-header__eyecatch-char.page-header__eyecatch
   line-height: 1.9;
   max-width: none;
   width: 100%;
+  min-width: 0;
   line-break: strict;
   word-break: keep-all;
+}
+
+@media (max-width: 640px) {
+  .page-header__lead {
+    line-break: auto;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .page-header__body .prose,
+  .page-header__body .prose h2,
+  .page-header__body .prose h3,
+  .page-header__body .prose li,
+  .page-header__body .prose p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .page-header--with-body .page-header__body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .supporter__actions .btn {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.55;
+  }
 }
 
 .page-header__lead.school-piece__synopsis {
@@ -6965,56 +7097,6 @@ a.perf-history__date--link {
   }
 }
 
-/* ---------- ブログ詳細 ---------- */
-.post {
-  padding-bottom: clamp(48px, 8vw, 120px);
-}
-.post > .container {
-  padding-top: var(--heading-area-pt);
-}
-.post__cover {
-  border-bottom: 2px solid var(--line);
-}
-.post__cover img {
-  width: 100%;
-  aspect-ratio: 3/1;
-  object-fit: cover;
-}
-.post__meta {
-  margin-top: var(--space-6);
-  display: flex;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-  align-items: center;
-  color: var(--muted);
-}
-.post__category {
-  font-family: var(--font-jp);
-  font-size: 13px;
-  letter-spacing: 0.15em;
-  padding: 5px 12px;
-  border: 1px solid var(--line);
-  color: var(--fg);
-}
-.post__date {
-  font-family: var(--font-en);
-  font-size: 15px;
-  letter-spacing: 0.08em;
-}
-.post__author {
-  font-size: 15px;
-}
-.post__title {
-  margin-block: var(--space-2) var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: 2px solid var(--line);
-}
-.post__actions {
-  margin-top: var(--space-8);
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-5);
-}
-
 /* ---------- ブログ一覧 ---------- */
 .blog {
   padding-bottom: clamp(60px, 10vw, 120px);
@@ -7306,6 +7388,11 @@ a.perf-history__date--link {
 .about-figures__card--wide {
   grid-column: 1 / -1;
   padding-bottom: 20px;
+}
+.about-figures__card--solo {
+  grid-column: 1 / -1;
+  width: min(100%, 640px);
+  justify-self: center;
 }
 .about-figures__wide-inner {
   position: relative;
@@ -8864,19 +8951,24 @@ html[data-scroll-motion="off"] .home-side-marquee__col-track {
     height: 100%;
     max-width: none;
     object-fit: cover;
-    object-position: top right;
+    /* 主役の顔が中央右寄りにあるため、右端基準だとスマホで切れる */
+    object-position: 58% 32%;
     transform: none;
   }
 
+  .home-hero__img--alt {
+    object-position: 48% 28%;
+  }
+
   .home-hero__img--third {
-    inset: auto;
+    inset: 0;
     top: 0;
     left: 0;
-    width: 145%;
-    height: 145%;
+    width: 130%;
+    height: 130%;
     max-width: none;
     object-fit: cover;
-    object-position: left top;
+    object-position: 55% 38%;
   }
 
   .home-hero__horizontal-copy {
@@ -8988,6 +9080,23 @@ html[data-scroll-motion="off"] .home-side-marquee__col-track {
 
 .home .section--first .home-stages__frame .section__actions {
   margin-top: calc(var(--card-grid-gap) + var(--space-4));
+}
+
+/* トップ: 公演が1件のみのときカードを中央寄せ（More は section__actions で下中央） */
+.home-stages__frame .grid-events.grid-events--single {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.home-stages__frame .grid-events.grid-events--single > .card {
+  width: 100%;
+  max-width: min(100%, calc((100% - var(--card-grid-gap)) / 2));
+}
+
+@media (max-width: 960px) {
+  .home-stages__frame .grid-events.grid-events--single > .card {
+    max-width: 100%;
+  }
 }
 
 .home .section--first .section-head__title-row {
@@ -9859,6 +9968,11 @@ html[data-scroll-motion="off"] .home-side-marquee__col-track {
   word-break: normal;
 }
 
+.news-detail .news-detail__prose p:has(> .btn) {
+  text-align: center;
+  margin-top: 1.75em;
+}
+
 .news-detail .news-detail__prose p + p {
   margin-top: 2.35em;
 }
@@ -9868,7 +9982,7 @@ html[data-scroll-motion="off"] .home-side-marquee__col-track {
 }
 
 .news-detail .news-detail__prose h2 {
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
 }
 
 .news-detail .news-detail__prose :is(img, picture, video, iframe) {
@@ -9877,13 +9991,19 @@ html[data-scroll-motion="off"] .home-side-marquee__col-track {
 
 .news-detail .news-detail__prose :is(img, picture) {
   display: block;
-  max-width: 100%;
+  width: auto;
+  max-width: min(92%, 640px);
   height: auto;
+  max-height: min(68vh, 480px);
   margin-inline: auto;
+  object-fit: contain;
+  object-position: center;
   border: none;
 }
 
-.news-detail .news-detail__prose p:has(> img:only-child) {
+.news-detail .news-detail__prose p:has(> img:only-child),
+.news-detail .news-detail__prose p:has(> a:only-child > img) {
+  text-align: center;
   margin-block: clamp(32px, 4.5vw, 56px);
 }
 
@@ -10275,6 +10395,7 @@ html[data-scroll-motion="off"] .home-side-marquee__col-track {
 
 .for-org__intro-panel {
   margin-bottom: clamp(28px, 4vw, 48px);
+  padding-bottom: clamp(10px, 1.8vw, 18px);
 }
 
 .for-org__intro-panel .page-header__eyecatch {
@@ -10619,6 +10740,21 @@ html[data-theme="dark"] .for-org-lead__photo-frame--monogram::after {
 /* ---------- 劇団員 ---------- */
 .members {
   padding-bottom: clamp(40px, 8vw, 96px);
+}
+.members__group:first-child {
+  margin-top: clamp(16px, 3vw, 28px);
+}
+.members__group + .members__group {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+.members__heading {
+  margin: 0 0 clamp(20px, 3vw, 28px);
+}
+
+/* ページ h1（.page-header__jp）と同じ見出しサイズ */
+.members__heading.heading-section {
+  letter-spacing: var(--heading-h1-tracking);
+  font-feature-settings: "palt" 1;
 }
 .members__grid {
   display: grid;
@@ -11914,8 +12050,40 @@ html[data-theme="dark"] .member-detail__photo-wrap--monogram::after {
     margin-bottom: var(--space-3);
   }
 
-  .section--home-activities .section-head__title-row {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  .home .section--home-activities .section-head__title-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(6px, 2vw, 12px);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .home .section--home-activities .section-head__title-row .section-head__jp--home-activities {
+    grid-column: unset;
+    grid-row: unset;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: min(52vw, 220px);
+    font-size: clamp(15px, 4vw, 20px);
+    padding: clamp(7px, 2vw, 10px) clamp(10px, 2.8vw, 14px);
+    letter-spacing: 0.04em;
+  }
+
+  .home .section--home-activities .section-head__title-row .home-activities-keyboard,
+  .home .section--home-activities .section-head__title-row .home-activities-stack {
+    grid-column: unset;
+    grid-row: unset;
+    margin: 0;
+    transform: none;
+    flex: 0 1 auto;
+    min-width: 0;
+    width: clamp(40px, 12vw, 64px);
+    height: auto;
+    max-height: clamp(42px, 12vw, 58px);
   }
 
   .section--home-activities .section-head__lead {

@@ -1,0 +1,12 @@
+---
+import JuniorClassDiaryArchivePage from '../../../components/JuniorClassDiaryArchivePage.astro';
+import { juniorArchiveIndexCacheKey } from '../../../utils/incremental-build';
+
+export async function getStaticPaths() {
+  return [{ params: { rest: undefined }, cacheKey: await juniorArchiveIndexCacheKey() }];
+}
+
+export const prerender = true;
+---
+
+<JuniorClassDiaryArchivePage page={1} />

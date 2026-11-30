@@ -1,5 +1,10 @@
 // サイト共通データ。ページから import して使うこと前提のプレースホルダ。
 
+/** 劇団員紹介一覧 /members/ を公開するか */
+export const membersSectionPublished = true;
+/** 個人プロフィール /members/<slug>/ を公開するか */
+export const membersDetailPublished = false;
+
 export type Studio = {
   name: string;
   address: string;
@@ -34,10 +39,13 @@ export const studios: Studio[] = [
   },
 ];
 
+export type MemberDepartment = 'acting' | 'literary';
+
 export type Member = {
   slug: string;
   name: string;
   role: string;
+  department: MemberDepartment;
   bio: string;
   /** 顔写真。photoMonogram がある場合は一覧では未使用 */
   photo?: string;
@@ -52,6 +60,7 @@ export const members: Member[] = [
     slug: 'komatsuno-nozomi',
     name: '小松野 希海',
     role: 'プロデューサー / 俳優',
+    department: 'acting',
     bio: '',
     photo: '/images/members/komatsuno-nozomi.png',
   },
@@ -59,6 +68,7 @@ export const members: Member[] = [
     slug: 'sakaguchi-kanoko',
     name: '坂口 佳乃子',
     role: '俳優',
+    department: 'acting',
     bio: '',
     photo: '/images/members/sakaguchi-kanoko.png',
   },
@@ -66,6 +76,7 @@ export const members: Member[] = [
     slug: 'nojima-fuyu',
     name: '野島 ふゆ',
     role: '俳優',
+    department: 'acting',
     bio: '',
     photo: '/images/members/nojima-fuyu.png',
   },
@@ -73,6 +84,7 @@ export const members: Member[] = [
     slug: 'fujino-minami',
     name: '藤野 未波',
     role: '俳優',
+    department: 'acting',
     bio: '',
     photo: '/images/members/fujino-minami.png',
   },
@@ -80,6 +92,7 @@ export const members: Member[] = [
     slug: 'kamei-juntaro',
     name: '亀井 純太郎',
     role: '演出家',
+    department: 'literary',
     bio: '',
     photoMonogram: '亀井',
   },
@@ -87,6 +100,7 @@ export const members: Member[] = [
     slug: 'oshiyama-shiho',
     name: '鴦山 史歩',
     role: '作家',
+    department: 'literary',
     bio: '',
     photoMonogram: '鴦山',
   },
@@ -98,8 +112,7 @@ export type BannerInfo = {
   english?: string;
 };
 
-/** トップページ「ご案内」バナー */
-export const homeBanners: BannerInfo[] = [
+const homeBannersAll: BannerInfo[] = [
   {
     title: '演劇と教育',
     english: 'THEATER & EDUCATION',
@@ -111,6 +124,11 @@ export const homeBanners: BannerInfo[] = [
     href: '/members/',
   },
 ];
+
+/** トップページ「ご案内」バナー */
+export const homeBanners = homeBannersAll.filter(
+  (b) => b.href !== '/members/' || membersSectionPublished,
+);
 
 export const corporateBanner: BannerInfo = {
   title: '法人の方へ',
@@ -175,8 +193,7 @@ export type HomeActivity = {
   imageScaleDesktop?: number;
 };
 
-/** トップ：友の会バナー直上の活動カード */
-export const homeActivities: HomeActivity[] = [
+const homeActivitiesAll: HomeActivity[] = [
   {
     number: '01',
     title: '舞台制作',
@@ -229,6 +246,17 @@ export const homeActivities: HomeActivity[] = [
   },
 ];
 
+/** トップ：友の会バナー直上の活動カード */
+export const homeActivities = homeActivitiesAll.map((activity) =>
+  activity.href === '/members/' && !membersSectionPublished
+    ? {
+        ...activity,
+        href: '/contact/',
+        linkLabel: 'お問い合わせ',
+      }
+    : activity,
+);
+
 export type EducationProgramCard = {
   title: string;
   english: string;
@@ -236,6 +264,10 @@ export type EducationProgramCard = {
   /** 演劇と教育ページのリード下に続く説明 */
   detail?: string;
   image: string;
+  /** サムネイルの object-position */
+  imagePosition?: string;
+  /** サムネイル拡大（はみ出しは .edu-block__media でクリップ） */
+  imageScale?: number;
   path: string;
 };
 
@@ -248,7 +280,9 @@ export const educationPrograms: EducationProgramCard[] = [
       '熊本を中心に、主に小学校〜高校を対象とした学校公演を承ります。体育館・多目的室での上演にも対応可能です。',
     detail:
       '公演後に児童・生徒と交流する時間も設けられます。採択事業や学校の目的に合わせ、演目選びから当日の進行までご相談ください。',
-    image: '/images/education/school-performance.png',
+    image: '/images/education/school-performance-stage.jpg',
+    imagePosition: 'center 45%',
+    imageScale: 1.8,
     path: '/education/school/',
   },
   {

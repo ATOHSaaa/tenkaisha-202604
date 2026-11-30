@@ -8,7 +8,7 @@ const navId = 'site-header-nav';
 const currentPath = stripBasePath(Astro.url.pathname);
 ---
 
-<div class="site-header-root" transition:persist="site-header" transition:animate="none">
+<div class="site-header-root">
   <div class="site-header__inner container">
     <div class="site-header__start">
       <a class="site-header__brand" href={withBase('/')} aria-label="転回社 トップへ">
@@ -116,7 +116,8 @@ const currentPath = stripBasePath(Astro.url.pathname);
             (function () {
               function syncMotionToggleFromStorage() {
                 try {
-                  var on = localStorage.getItem(scrollMotionKey) !== 'off';
+                  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  var on = !reduce && localStorage.getItem(scrollMotionKey) !== 'off';
                   document.documentElement.setAttribute(
                     'data-scroll-motion',
                     on ? 'on' : 'off',
@@ -133,7 +134,6 @@ const currentPath = stripBasePath(Astro.url.pathname);
                 } catch (e) {}
               }
               syncMotionToggleFromStorage();
-              document.addEventListener('astro:before-swap', syncMotionToggleFromStorage);
             })();
           </script>
         </li>
@@ -164,7 +164,6 @@ const currentPath = stripBasePath(Astro.url.pathname);
   const HOVER_HOLD_CLASS = 'site-header__link--hover-hold';
   /** ポインタが乗っているメニュー（遷移で :hover が外れても見た目を維持する） */
   let heldNavHref: string | null = null;
-  /** ClientRouter の入れ替え中は pointerout でホバーを消さない */
   let navSwapSettled = true;
   let snapNavIndicatorToCurrent: (() => void) | null = null;
   let headerCompactObserver: ResizeObserver | null = null;
@@ -306,20 +305,6 @@ const currentPath = stripBasePath(Astro.url.pathname);
       clearHeldNavHover(document);
     });
 
-    document.addEventListener('astro:before-preparation', () => {
-      navSwapSettled = false;
-      applyHeldNavHover(document);
-    });
-
-    document.addEventListener('astro:before-swap', (event) => {
-      const incoming = (event as Event & { newDocument?: Document }).newDocument;
-      if (!incoming) return;
-      applyHeldNavHover(incoming);
-    });
-
-    document.addEventListener('astro:after-swap', () => {
-      applyHeldNavHover(document);
-    });
   }
 
   function syncSiteHeaderNavCurrent(): void {
@@ -578,10 +563,14 @@ const currentPath = stripBasePath(Astro.url.pathname);
       const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
       const percent = Math.round(progress * 100);
 
-      const cube = document.querySelector('.site-header__brand-cube');
-      if (cube instanceof Element) {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const deg = reduceMotion ? 0 : progress * 360;
+      /** ヘッダー・フッターの箱マークは同じスクロール量（ページ縦方向の進捗）で回す */
+      const cubes = document.querySelectorAll(
+        '.site-header__brand-cube, .site-footer__brand-cube',
+      );
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const deg = reduceMotion ? 0 : progress * 360;
+      for (const cube of cubes) {
+        if (!(cube instanceof SVGElement)) continue;
         cube.style.setProperty('--header-cube-rotate', `${deg}deg`);
         cube.style.transform = `rotate(${deg}deg)`;
       }
@@ -615,20 +604,4 @@ const currentPath = stripBasePath(Astro.url.pathname);
   setupSiteHeaderLinkHoverHold();
   setupSiteHeaderScrollProgress();
   initScrollMotionToggle();
-  if (!document.documentElement.hasAttribute('data-header-page-load')) {
-    document.documentElement.setAttribute('data-header-page-load', '');
-    document.addEventListener('astro:page-load', () => {
-      setupSiteHeaderCompactNav();
-      setupSiteHeaderMenu();
-      syncSiteHeaderNavCurrent();
-      setupSiteHeaderNavIndicator();
-      setupSiteHeaderLinkHoverHold();
-      setupSiteHeaderScrollProgress();
-      initScrollMotionToggle();
-      applyHeldNavHover(document);
-      requestAnimationFrame(() => {
-        navSwapSettled = true;
-      });
-    });
-  }
 </script>

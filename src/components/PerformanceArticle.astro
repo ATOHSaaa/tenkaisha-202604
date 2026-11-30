@@ -5,7 +5,10 @@ import PerformanceTickets from './PerformanceTickets.astro';
 import { render } from 'astro:content';
 import type { PerformanceEntry } from '../utils/event-content';
 import { eventDetailBadges } from '../utils/event-content';
-import { pastPerformanceHistoryItems } from '../utils/performance-history';
+import {
+  pastPerformanceHistoryItems,
+  upcomingPerformanceTickets,
+} from '../utils/performance-history';
 import { buildPeatixLinkResolver } from '../utils/peatix-history-links';
 import { formatShowTitle } from '../utils/titles';
 import { withBase } from '../utils/path';
@@ -26,7 +29,10 @@ const resolvePeatixLink = buildPeatixLinkResolver({
   tickets: 'tickets' in entry.data ? entry.data.tickets : undefined,
 });
 const isLongRun = entry.data.type === 'long-run';
-const tickets = 'tickets' in entry.data ? entry.data.tickets : undefined;
+const frontmatterTickets = 'tickets' in entry.data ? entry.data.tickets : undefined;
+const upcomingTickets = upcomingPerformanceTickets(entry.data.performanceHistory);
+const tickets =
+  upcomingTickets.length > 0 ? upcomingTickets : frontmatterTickets;
 const typeBadges = eventDetailBadges(entry.data);
 ---
 

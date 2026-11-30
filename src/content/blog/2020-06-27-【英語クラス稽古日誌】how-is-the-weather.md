@@ -5,10 +5,10 @@ author: "itoayumu"
 tags:
   - "英語クラス"
 excerpt: "今日はいいお天気。 雨ばっかりだった最近が嘘のようにポカポカの晴れの日になりまし …"
-cover: "/images/blog/wp-1789-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/8573e8996cd2d1d57663c8b10ed9a8a2-3.jpg"
 ---
 
-![](/images/blog/wp-1789-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/06/8573e8996cd2d1d57663c8b10ed9a8a2-3.jpg)
 
 今日はいいお天気。
 

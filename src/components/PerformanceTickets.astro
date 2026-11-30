@@ -2,6 +2,7 @@
 export type PerformanceTicket = {
   label: string;
   url: string;
+  scheduleDayKey?: string;
 };
 
 interface Props {
@@ -34,6 +35,8 @@ const items = tickets.filter((t) => t.url && t.label);
           href={ticket.url}
           target="_blank"
           rel="noopener noreferrer"
+          data-schedule-ticket={ticket.scheduleDayKey ? '' : undefined}
+          data-schedule-day={ticket.scheduleDayKey}
         >
           <i class="fa-solid fa-ticket perf__ticket-icon" aria-hidden="true"></i>
           <span class="perf__ticket-label">{ticket.label}</span>

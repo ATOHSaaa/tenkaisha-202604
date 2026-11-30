@@ -1,4 +1,12 @@
-import { members, type Member } from '../data/site';
+import {
+  members,
+  membersDetailPublished,
+  membersSectionPublished,
+  type Member,
+  type MemberDepartment,
+} from '../data/site';
+
+export { membersDetailPublished, membersSectionPublished };
 import { withBase } from './path';
 
 export type { Member };
@@ -9,6 +17,15 @@ export function memberHref(slug: string): string {
 
 export function getMembers(): Member[] {
   return members;
+}
+
+export const memberDepartmentSections: { department: MemberDepartment; label: string }[] = [
+  { department: 'acting', label: '俳優部' },
+  { department: 'literary', label: '文芸部' },
+];
+
+export function getMembersByDepartment(department: MemberDepartment): Member[] {
+  return members.filter((m) => m.department === department);
 }
 
 export function getMemberBySlug(slug: string): Member | undefined {

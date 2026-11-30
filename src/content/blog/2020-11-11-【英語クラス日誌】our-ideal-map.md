@@ -5,13 +5,13 @@ author: "fujinominami"
 tags:
   - "英語クラス"
 excerpt: "11/6(金)は、自分たちの理想の街について考えました。こういう施設があったらい …"
-cover: "/images/blog/wp-1980-cover.jpg"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/11/IMG_7410.jpg"
 ---
 
 11/6(金)は、自分たちの理想の街について考えました。こういう施設があったらいいのではないかという提案を英語のI want a 〜という文章を用い、身体を使って表現しました。いろいろなお店や施設を提案し、素敵なマップを作り上げることができました。
 
-![](/images/blog/wp-1980-1.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/11/IMG_7384-scaled.jpg)
 
 そのあとは今日お休みをしていたメンバーのためにBINGOの曲の替え歌を考えて動画を撮影しました。ダンスも考えて、アルファベットになりながら、1番、2番と進んでいく中でアルファベットを一つずつ消して、振り付けも一つずつ消していくのがとっても難しく、3takeもしてしまいましたが、とても楽しい動画をとることができました。来週はまた全員揃って活動ができたらなと思います。
 
-![](/images/blog/wp-1980-2.jpg)
+![](https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/11/IMG_7410.jpg)

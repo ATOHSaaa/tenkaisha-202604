@@ -1,10 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
+import { entryDigestKey } from '../../utils/incremental-build';
 
 export async function getStaticPaths() {
   const entries = await getCollection('stages');
   return entries.map((entry) => ({
     params: { slug: entry.id },
+    cacheKey: entryDigestKey(entry),
   }));
 }
 

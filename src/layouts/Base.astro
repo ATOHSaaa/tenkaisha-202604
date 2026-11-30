@@ -3,10 +3,12 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { ClientRouter } from 'astro:transitions';
 import { buildBreadcrumbs, type BreadcrumbItem } from '../utils/breadcrumbs';
 import { withBase, stripBasePath } from '../utils/path';
 import { THEME_USER_CHOICE_ENABLED } from '../scripts/theme';
+import { isGaEnabled } from '../utils/analytics';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import { isProductionTenkaiSite } from '../utils/site-env';
 
 interface Props {
   title?: string;
@@ -18,6 +20,8 @@ interface Props {
   breadcrumbs?: BreadcrumbItem[];
   /** 最終 crumb のラベル（title と異なるとき） */
   breadcrumbLabel?: string;
+  /** true のとき noindex（404 など） */
+  noIndex?: boolean;
 }
 
 const {
@@ -27,7 +31,10 @@ const {
   scrollReveal = false,
   breadcrumbs: breadcrumbsProp,
   breadcrumbLabel,
+  noIndex = false,
 } = Astro.props;
+
+const allowSearchIndexing = isProductionTenkaiSite() && !noIndex;
 
 const siteName = '転回社';
 const pageTitle = title ? `${title} | ${siteName}` : `${siteName} | 熊本を拠点に活動する劇団`;
@@ -66,10 +73,12 @@ const breadcrumbJsonLd =
     <script is:inline define:vars={{ scrollMotionKey: 'tenkaisha-scroll-motion' }}>
       (function () {
         try {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           var s = localStorage.getItem(scrollMotionKey);
-          document.documentElement.setAttribute('data-scroll-motion', s === 'off' ? 'off' : 'on');
+          var on = !reduce && s !== 'off';
+          document.documentElement.setAttribute('data-scroll-motion', on ? 'on' : 'off');
         } catch (e) {
-          document.documentElement.setAttribute('data-scroll-motion', 'on');
+          document.documentElement.setAttribute('data-scroll-motion', 'off');
         }
       })();
     </script>
@@ -99,6 +108,31 @@ const breadcrumbJsonLd =
         transform: none !important;
         animation: none !important;
       }
+      @media (prefers-reduced-motion: reduce) {
+        .home-hero__marquee-track,
+        .home-news-marquee__track,
+        .home-side-marquee__col-track,
+        .home-hero__img--primary,
+        .home-hero__img--alt,
+        .home-hero__img--third {
+          animation: none !important;
+        }
+        .scroll-reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        .page-header__eyecatch,
+        .page-header__eyecatch.page-header__eyecatch--ready {
+          visibility: visible !important;
+        }
+        .page-header__eyecatch-char,
+        .page-header__eyecatch-char.page-header__eyecatch-char--enter {
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+        }
+      }
     </style>
     {
       THEME_USER_CHOICE_ENABLED ? (
@@ -125,8 +159,13 @@ const breadcrumbJsonLd =
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="googlebot" content="noindex, nofollow" />
+    {
+      allowSearchIndexing ? (
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+      ) : (
+        <meta name="robots" content="noindex, nofollow" />
+      )
+    }
 
     {
       breadcrumbJsonLd && (
@@ -140,7 +179,10 @@ const breadcrumbJsonLd =
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(withBase(ogImage), Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL(withBase(ogImage), Astro.site).href} />
 
     <link
       rel="stylesheet"
@@ -149,7 +191,7 @@ const breadcrumbJsonLd =
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <ClientRouter />
+    {isGaEnabled() && <GoogleAnalytics />}
   </head>
   <body class:list={[isHome && 'page-home']} data-scroll-reveal={scrollReveal ? 'on' : 'off'}>
     <a class="skip-link" href="#main">本文へスキップ</a>
@@ -195,6 +237,7 @@ const breadcrumbJsonLd =
       import { initScrollMotionFromStorage } from '../scripts/scroll-motion-prefs';
       import { initPageHeaderEyecatchEnter } from '../scripts/page-header-eyecatch-enter';
       import { initHomeSideMarquees } from '../scripts/home-side-marquee';
+      import { initScheduleFreshness } from '../scripts/schedule-freshness';
 
       function syncScrollMotionForNavigation() {
         initScrollMotionFromStorage();
@@ -202,21 +245,23 @@ const breadcrumbJsonLd =
       }
 
       function initAfterNavigation() {
+        initScheduleFreshness();
         syncScrollMotionForNavigation();
         initTheme();
         initThemeToggle();
-        initScrollReveal();
-        initPageHeaderEyecatchEnter();
-        initHomeSideMarquees();
+        if (document.body.dataset.scrollReveal !== 'off') {
+          initScrollReveal();
+        }
+        if (document.querySelector('.page-header__eyecatch')) {
+          initPageHeaderEyecatchEnter();
+        }
+        if (document.querySelector('.home')) {
+          initHomeSideMarquees();
+        }
       }
 
       initAfterNavigation();
       initScrollMotionToggle();
-      document.addEventListener('astro:before-swap', syncScrollMotionForNavigation);
-      document.addEventListener('astro:page-load', () => {
-        initAfterNavigation();
-        initScrollMotionToggle();
-      });
     </script>
 
     

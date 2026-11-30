@@ -6,7 +6,7 @@ tags:
   - "お知らせ"
   - "英語クラス"
 excerpt: "9/4(金) 今日はゲーム中心の日！ 今までやってきた数字を使ったEnglish …"
-cover: "/images/blog/wp-1910-cover.png"
+cover: "https://ink.tenkai.org/te8vr0p4u1uzhbq/uploads/2020/09/IMG_6067-e1599360700104.png"
 ---
 
 9/4(金)

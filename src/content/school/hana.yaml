@@ -6,11 +6,10 @@ synopsis: ペテルブルクのウォズネセンスキイ通りで暮らして�
 targets:
   - 小学生
 duration: 約60分
-order: 4
+order: 5
 page: true
 pamphlet:
   script:
-    - ishida-miya
     - oshiyama-shiho
   direction:
     - kamei-juntaro
@@ -21,9 +20,7 @@ pamphlet:
     - iwakiri-maiko
   headcount: 約8名
   spec: default
-  recordIntro: 熊本県内の小学校等で上演してきた実績の一部です。
-  recordItems:
-    - 熊本市立奥古閑小学校
+  recordIntro: 2017年度から毎年10校程度の小・中学校・高等学校での芸術鑑賞事業の実施実績があります。
   appreciationTitle: 鑑賞の手引き
   appreciationParagraphs:
     - ニコライ・ゴーゴリの短編を原作にした文学ミュージカルです。理髪師と役人の「鼻」をめぐるユーモラスな物語を、朗読と生演奏・歌曲でお届けします。
